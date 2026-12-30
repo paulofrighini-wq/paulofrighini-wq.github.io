@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head>
+<head><script src="data-1.js"></script><script src="data-2.js"></script><script src="data-3.js"></script><script src="data-4.js"></script><script src="data-5.js"></script><script src="data-6.js"></script><script src="data-7.js"></script><script src="data-8.js"></script><script src="data-9.js"></script><script src="data-10.js"></script><script src="data-11.js"></script><script src="data-12.js"></script><script src="data-13.js"></script><script src="data-14.js"></script><script src="data-15.js"></script><script src="data-16.js"></script><script src="data-17.js"></script><script src="data-18.js"></script><script src="data-19.js"></script><script src="data-20.js"></script><script src="data-21.js"></script><script src="data-22.js"></script><script src="data-23.js"></script><script src="data-24.js"></script><script src="data-25.js"></script><script src="data-26.js"></script><script src="data-27.js"></script><script src="data-28.js"></script><script src="data-29.js"></script><script src="data-30.js"></script><script src="data-31.js"></script><script src="data-32.js"></script><script src="data-33.js"></script><script src="data-34.js"></script><script src="data-35.js"></script><script src="data-36.js"></script><script src="data-37.js"></script><script src="data-38.js"></script><script src="data-39.js"></script><script src="data-40.js"></script><script src="data-41.js"></script><script src="data-42.js"></script><script src="data-43.js"></script><script src="data-44.js"></script><script src="data-45.js"></script><script src="data-46.js"></script><script src="data-47.js"></script><script src="data-48.js"></script><script src="data-49.js"></script><script src="data-50.js"></script><script src="data-51.js"></script><script src="data-52.js"></script><script src="data-53.js"></script><script src="data-54.js"></script><script src="data-55.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
@@ -164,6 +164,54 @@ a{color:inherit;text-decoration:none}
   html{scroll-behavior:auto}
   .rv{transform:none;transition:none}
 }
+
+/* ---------- internal project pages ---------- */
+body.in-project #home{display:none}
+body.in-project .bar{background:rgba(243,239,231,.94);color:var(--ink);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+#project{padding:118px var(--pad) 0;min-height:100svh}
+.pj-back{display:inline-flex;gap:10px;align-items:center;font-size:12px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;padding:10px 0}
+.pj-back:hover{text-decoration:underline;text-underline-offset:5px}
+.pj-meta{display:flex;flex-wrap:wrap;gap:8px 26px;border-top:2px solid var(--ink);padding-top:18px;margin-top:14px;font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+.pj-meta .n{font-family:"Newsreader",Georgia,serif;font-style:italic;text-transform:none;letter-spacing:0;font-size:19px;color:var(--teak)}
+.pj-title{font-size:clamp(40px,8.5vw,118px);font-weight:800;letter-spacing:-.025em;line-height:.96;text-transform:uppercase;margin:18px 0 0;max-width:12ch}
+.pj-intro{font-family:"Newsreader",Georgia,serif;font-weight:300;font-size:clamp(21px,2.6vw,30px);line-height:1.35;color:var(--ink2);max-width:760px;margin-top:24px}
+.pj-gallery{margin-top:clamp(36px,6vw,72px);display:flex;flex-direction:column;gap:clamp(28px,4.5vw,64px)}
+.pj-gallery figure{margin:0}
+.pj-gallery .ph{overflow:hidden;background:var(--paper2);cursor:zoom-in}
+.pj-gallery img{height:auto;transition:transform .8s cubic-bezier(.2,.6,.2,1)}
+.pj-gallery .ph:hover img{transform:scale(1.015)}
+.pj-gallery figcaption{display:flex;justify-content:space-between;gap:16px;padding-top:11px;margin-top:11px;border-top:1px solid var(--line);font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--ink2)}
+.pj-wide{width:100%}
+.pj-mid{width:min(86%,1180px)}
+.pj-mid.r{margin-left:auto}
+.pj-pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.4vw,34px);align-items:start}
+.pj-single{width:min(64%,820px);margin:0 auto}
+.pj-video{position:relative;aspect-ratio:16/9;background:var(--dark)}
+.pj-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pj-nav{display:grid;grid-template-columns:1fr 1fr;gap:24px;border-top:2px solid var(--ink);margin-top:clamp(64px,9vw,120px);padding:30px 0 54px}
+.pj-nav a{display:block;padding:8px 0}
+.pj-nav .lbl{font-size:12px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink2)}
+.pj-nav .t{display:block;font-family:"Newsreader",Georgia,serif;font-weight:300;font-size:clamp(26px,4vw,46px);line-height:1.08;margin-top:8px}
+.pj-nav a:hover .t{font-style:italic;color:var(--teak)}
+.pj-nav .next{text-align:right}
+.pj-foot{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between;border-top:1px solid var(--line);padding:22px 0 calc(30px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));font-size:13px;color:var(--ink2)}
+.pj-foot a{font-weight:600;color:var(--ink)}
+@media(max-width:700px){
+  #project{padding-top:104px}
+  .pj-mid,.pj-single{width:100%}
+  .pj-pair{grid-template-columns:1fr}
+  .pj-nav{grid-template-columns:1fr}
+  .pj-nav .next{text-align:left}
+}
+#lightbox{position:fixed;inset:0;z-index:90;background:#100c08;display:flex;flex-direction:column}
+#lightbox[hidden]{display:none}
+#lightbox .lb-stage{flex:1;display:grid;place-items:center;padding:64px 18px 18px;min-height:0}
+#lightbox img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}
+#lightbox .lb-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 18px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));color:#f3eee3;font-size:12.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase}
+#lightbox button{background:none;border:1px solid rgba(243,238,227,.5);color:#f3eee3;font:inherit;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:11px 16px;cursor:pointer;border-radius:999px}
+#lightbox button:hover{background:#f3eee3;color:var(--ink)}
+#lightbox .lb-close{position:absolute;top:max(14px,env(safe-area-inset-top,0px));right:16px}
+@media(prefers-reduced-motion:reduce){.pj-gallery img{transition:none}.pj-gallery .ph:hover img{transform:none}}
 </style>
 </head>
 <body>
@@ -181,9 +229,11 @@ a{color:inherit;text-decoration:none}
   </nav>
 </header>
 
+<main id="home">
+
 <!-- ============ HERO ============ -->
 <section class="hero" id="top">
-  <div class="bg" data-plx="0.07"><img data-img="img-01" alt="Pergola CGI by Paulo Righini. Architectural pergola and outdoor furniture rendered in 3D beside a pool" fetchpriority="high"></div>
+  <div class="bg" data-plx="0.07"><img data-img="0" alt="Pergola CGI by Paulo Righini. Architectural pergola and outdoor furniture rendered in 3D beside a pool" fetchpriority="high"></div>
   <div class="shade"></div>
   <div class="scroll-cue">Scroll. Selected work</div>
   <div class="hero-in" data-drift="-0.06">
@@ -208,58 +258,58 @@ a{color:inherit;text-decoration:none}
   </div>
 
   <div class="grid">
-    <a class="work w8 r32 deep push-down rv" href="https://www.artstation.com/artwork/x30KO2" target="_blank" rel="noopener">
-      <figure><div class="frame"><img data-plx="0.12" data-img="img-02" alt="Tuuci Canyon Crue Chair. Outdoor kitchen and seating rendered in 3D" loading="lazy"></div>
+    <a class="work w8 r32 deep push-down rv" href="#/project/canyon">
+      <figure><div class="frame"><img data-plx="0.12" data-img="1" alt="Tuuci Canyon Crue Chair. Outdoor kitchen and seating rendered in 3D" loading="lazy"></div>
       <figcaption><span class="n">01</span><h3>Tuuci Canyon Crue Chair</h3><span class="disc">Archviz, 99% 3D</span></figcaption></figure>
     </a>
-    <a class="work w4 r34 deep push-down-more rv" href="https://www.artstation.com/artwork/b0Vbro" target="_blank" rel="noopener">
-      <figure><div class="frame"><img data-plx="0.14" data-img="img-03" alt="Daybed cabana on a deck above mountains and water" loading="lazy"></div>
+    <a class="work w4 r34 deep push-down-more rv" href="#/project/daybed">
+      <figure><div class="frame"><img data-plx="0.14" data-img="2" alt="Daybed cabana on a deck above mountains and water" loading="lazy"></div>
       <figcaption><span class="n">02</span><h3>Daybed</h3><span class="disc">Furniture 3D</span></figcaption></figure>
     </a>
 
-    <a class="work w5 r43 rv" href="https://www.artstation.com/artwork/1LwlBe" target="_blank" rel="noopener">
-      <figure><div class="frame"><img data-plx="0.09" data-img="img-04" alt="Martha Stewart Greenhouse interior with dining furniture" loading="lazy"></div>
+    <a class="work w5 r43 rv" href="#/project/greenhouse">
+      <figure><div class="frame"><img data-plx="0.09" data-img="3" alt="Martha Stewart Greenhouse interior with dining furniture" loading="lazy"></div>
       <figcaption><span class="n">03</span><h3>Martha Stewart Greenhouse</h3><span class="disc">In situ render</span></figcaption></figure>
     </a>
-    <a class="work w7 r169 lift rv" href="https://www.artstation.com/artwork/q02NWz" target="_blank" rel="noopener">
-      <figure><div class="frame"><img data-plx="0.07" data-img="img-05" alt="Cupola parasols over sun loungers beside a pool" loading="lazy"></div>
+    <a class="work w7 r169 lift rv" href="#/project/cupola">
+      <figure><div class="frame"><img data-plx="0.07" data-img="4" alt="Cupola parasols over sun loungers beside a pool" loading="lazy"></div>
       <figcaption><span class="n">04</span><h3>Cupola Tuuci</h3><span class="disc">Parasol, poolside</span></figcaption></figure>
     </a>
 
-    <a class="work w12 r219 rv" href="https://www.artstation.com/artwork/rzOP0e" target="_blank" rel="noopener">
-      <figure><div class="frame"><img data-plx="0.06" data-img="img-06" alt="Gather Collection bamboo bench under a parasol against a green wall" loading="lazy"></div>
+    <a class="work w12 r219 rv" href="#/project/gather">
+      <figure><div class="frame"><img data-plx="0.06" data-img="5" alt="Gather Collection bamboo bench under a parasol against a green wall" loading="lazy"></div>
       <figcaption><span class="n">05</span><h3>Gather Collection Furniture</h3><span class="disc">Product photography, in 3D</span></figcaption></figure>
     </a>
 
-    <a class="work w4 r34 rv" href="https://www.artstation.com/artwork/1LwVDX" target="_blank" rel="noopener">
-      <figure><div class="frame"><img data-plx="0.10" data-img="img-07" alt="Sola sun loungers beside a pool house" loading="lazy"></div>
+    <a class="work w4 r34 rv" href="#/project/sola">
+      <figure><div class="frame"><img data-plx="0.10" data-img="6" alt="Sola sun loungers beside a pool house" loading="lazy"></div>
       <figcaption><span class="n">06</span><h3>Sola Sun Lounger</h3><span class="disc">Furniture 3D</span></figcaption></figure>
     </a>
-    <a class="work w8 r169 lift rv" href="https://www.artstation.com/artwork/KRz2Yr" target="_blank" rel="noopener">
-      <figure><div class="frame"><img data-plx="0.07" data-img="img-08" alt="Cupola parasols and loungers on a deck over a lake" loading="lazy"></div>
+    <a class="work w8 r169 lift rv" href="#/project/cupola-parasol">
+      <figure><div class="frame"><img data-plx="0.07" data-img="7" alt="Cupola parasols and loungers on a deck over a lake" loading="lazy"></div>
       <figcaption><span class="n">07</span><h3>Cupola Parasol</h3><span class="disc">English garden, lakeside</span></figcaption></figure>
     </a>
 
-    <a class="work w6 r43 rv" href="https://www.artstation.com/artwork/8B9Pr6" target="_blank" rel="noopener">
-      <figure><div class="frame"><img data-plx="0.08" data-img="img-09" alt="Outdoor sofa collection in a garden with sculpted hedges" loading="lazy"></div>
+    <a class="work w6 r43 rv" href="#/project/sofa">
+      <figure><div class="frame"><img data-plx="0.08" data-img="8" alt="Outdoor sofa collection in a garden with sculpted hedges" loading="lazy"></div>
       <figcaption><span class="n">08</span><h3>Sofa Tuuci</h3><span class="disc">Collection render</span></figcaption></figure>
     </a>
-    <a class="work w6 r43 lift rv" href="https://www.artstation.com/artwork/rlN9k2" target="_blank" rel="noopener">
-      <figure><div class="frame"><img data-plx="0.08" data-img="img-10" alt="Scalloped parasol over cafe tables in a garden" loading="lazy"></div>
+    <a class="work w6 r43 lift rv" href="#/project/umbrellas">
+      <figure><div class="frame"><img data-plx="0.08" data-img="9" alt="Scalloped parasol over cafe tables in a garden" loading="lazy"></div>
       <figcaption><span class="n">09</span><h3>Umbrellas In-situation</h3><span class="disc">Furniture collection</span></figcaption></figure>
     </a>
 
-    <a class="work off1 r169 rv" href="https://www.artstation.com/artwork/xdzJOO" target="_blank" rel="noopener">
-      <figure><div class="frame"><img data-plx="0.07" data-img="img-11" alt="Double sun lounge beside a pool at sunset" loading="lazy"></div>
+    <a class="work off1 r169 rv" href="#/project/double-lounge">
+      <figure><div class="frame"><img data-plx="0.07" data-img="10" alt="Double sun lounge beside a pool at sunset" loading="lazy"></div>
       <figcaption><span class="n">10</span><h3>Double Sun Lounge</h3><span class="disc">Golden hour</span></figcaption></figure>
     </a>
 
-    <a class="work w7 r169 rv" href="https://www.artstation.com/artwork/9Bem3v" target="_blank" rel="noopener">
-      <figure><div class="frame"><img data-plx="0.07" data-img="img-12" alt="Pergola cabana with outdoor kitchen at dusk" loading="lazy"></div>
+    <a class="work w7 r169 rv" href="#/project/cabana">
+      <figure><div class="frame"><img data-plx="0.07" data-img="11" alt="Pergola cabana with outdoor kitchen at dusk" loading="lazy"></div>
       <figcaption><span class="n">11</span><h3>Pergola Cabana</h3><span class="disc">3D renderings</span></figcaption></figure>
     </a>
-    <a class="work w5 r43 lift rv" href="https://cre8tive.onfabrik.com/portfolio/umbrella-natural-teak-rendering" target="_blank" rel="noopener">
-      <figure><div class="frame"><img data-plx="0.10" data-img="img-13" alt="Natural teak parasol frame seen from below, white render" loading="lazy"></div>
+    <a class="work w5 r43 lift rv" href="#/project/teak">
+      <figure><div class="frame"><img data-plx="0.10" data-img="12" alt="Natural teak parasol frame seen from below, white render" loading="lazy"></div>
       <figcaption><span class="n">12</span><h3>Umbrella, Natural Teak</h3><span class="disc">Detail rendering</span></figcaption></figure>
     </a>
   </div>
@@ -277,49 +327,49 @@ a{color:inherit;text-decoration:none}
     <h2>Branding<br><span class="serif">and campaigns</span></h2>
   </div>
   <div class="ch-sub rv">
-    <p>Art direction for banks, sport, beer, technology and television. Identity systems, key visuals and campaigns made in agency years in Brazil and the United States.</p>
-    <p class="tags">Santander · Adidas · HP<br>CNA · Bohemia · Atlanta Hawks<br>Identity · Key visual · Print</p>
+    <p>Art direction for banks, sport, beer, architectural shade and television. Identity systems, key visuals, campaigns and print made in agency years in Brazil and the United States.</p>
+    <p class="tags">Santander · Adidas · TUUCI<br>CNA · Bohemia · Atlanta Hawks<br>Identity · Key visual · Print</p>
   </div>
 
   <div class="grid">
-    <a class="work w7 r32 rv" href="https://cre8tive.onfabrik.com/portfolio/santander-direct" target="_blank" rel="noopener">
-      <figure><div class="frame"><img data-plx="0.07" data-img="img-14" alt="Santander Direct platinum cards in a presentation case" loading="lazy"></div>
+    <a class="work w7 r32 rv" href="#/project/santander">
+      <figure><div class="frame"><img data-plx="0.07" data-img="13" alt="Santander Direct platinum cards in a presentation case" loading="lazy"></div>
       <figcaption><span class="n">13</span><h3>Santander Direct</h3><span class="disc">Campaign</span></figcaption></figure>
     </a>
-    <a class="work w5 r43 lift rv" href="https://cre8tive.onfabrik.com/portfolio/adidas" target="_blank" rel="noopener">
-      <figure><div class="frame"><img data-plx="0.09" data-img="img-15" alt="Adidas key visual. A slice of cake with three stripes" loading="lazy"></div>
+    <a class="work w5 r43 lift rv" href="#/project/adidas">
+      <figure><div class="frame"><img data-plx="0.09" data-img="14" alt="Adidas key visual. A slice of cake with three stripes" loading="lazy"></div>
       <figcaption><span class="n">14</span><h3>Adidas</h3><span class="disc">Key visual</span></figcaption></figure>
     </a>
 
-    <a class="work w4 r34 rv" href="https://cre8tive.onfabrik.com/portfolio/atlanta-hawks" target="_blank" rel="noopener">
-      <figure><div class="frame"><img data-plx="0.10" data-img="img-16" alt="Atlanta Hawks branded packaging with burger and coffee cup" loading="lazy"></div>
+    <a class="work w4 r34 rv" href="#/project/hawks">
+      <figure><div class="frame"><img data-plx="0.10" data-img="15" alt="Atlanta Hawks branded packaging with burger and coffee cup" loading="lazy"></div>
       <figcaption><span class="n">15</span><h3>Atlanta Hawks</h3><span class="disc">Branding</span></figcaption></figure>
     </a>
-    <a class="work w8 r169 lift rv" href="https://cre8tive.onfabrik.com/portfolio/hp-turbo" target="_blank" rel="noopener">
-      <figure><div class="frame"><img data-plx="0.07" data-img="img-17" alt="HP Turbo campaign site with a racing snail character" loading="lazy"></div>
-      <figcaption><span class="n">16</span><h3>HP Turbo</h3><span class="disc">Digital campaign</span></figcaption></figure>
+    <a class="work w8 r169 lift rv" href="#/project/tuuci-catalog">
+      <figure><div class="frame"><img data-plx="0.07" data-img="16" alt="TUUCI Catalog. Printed catalogs with a black cover, Made in Miami" loading="lazy"></div>
+      <figcaption><span class="n">16</span><h3>TUUCI Catalog</h3><span class="disc">Print catalog</span></figcaption></figure>
     </a>
 
-    <a class="work w6 r43 rv" href="https://cre8tive.onfabrik.com/portfolio/cna" target="_blank" rel="noopener">
-      <figure><div class="frame"><img data-plx="0.08" data-img="img-18" alt="CNA language school printed materials" loading="lazy"></div>
+    <a class="work w6 r43 rv" href="#/project/cna">
+      <figure><div class="frame"><img data-plx="0.08" data-img="17" alt="CNA language school printed materials" loading="lazy"></div>
       <figcaption><span class="n">17</span><h3>CNA</h3><span class="disc">Print campaign</span></figcaption></figure>
     </a>
-    <a class="work w6 r43 lift rv" href="https://cre8tive.onfabrik.com/portfolio/bhemia-beer" target="_blank" rel="noopener">
-      <figure><div class="frame"><img data-plx="0.08" data-img="img-19" alt="Bohemia Beer layered editorial piece" loading="lazy"></div>
+    <a class="work w6 r43 lift rv" href="#/project/bohemia">
+      <figure><div class="frame"><img data-plx="0.08" data-img="18" alt="Bohemia Beer layered editorial piece" loading="lazy"></div>
       <figcaption><span class="n">18</span><h3>Bohemia Beer</h3><span class="disc">Editorial</span></figcaption></figure>
     </a>
 
-    <a class="work w5 r43 rv" href="https://cre8tive.onfabrik.com/portfolio/viva-sky" target="_blank" rel="noopener">
-      <figure><div class="frame"><img data-plx="0.09" data-img="img-20" alt="VIVA SKY logo in red three dimensional letters" loading="lazy"></div>
+    <a class="work w5 r43 rv" href="#/project/viva">
+      <figure><div class="frame"><img data-plx="0.09" data-img="19" alt="VIVA SKY logo in red three dimensional letters" loading="lazy"></div>
       <figcaption><span class="n">19</span><h3>VIVA SKY</h3><span class="disc">Identity</span></figcaption></figure>
     </a>
-    <a class="work w7 r169 lift rv" href="https://cre8tive.onfabrik.com/portfolio/2020-artstudio" target="_blank" rel="noopener">
-      <figure><div class="frame"><img data-plx="0.07" data-img="img-21" alt="Stationery branding system laid out in black and white" loading="lazy"></div>
+    <a class="work w7 r169 lift rv" href="#/project/stationery">
+      <figure><div class="frame"><img data-plx="0.07" data-img="20" alt="Stationery branding system laid out in black and white" loading="lazy"></div>
       <figcaption><span class="n">20</span><h3>Stationery Branding</h3><span class="disc">Identity system</span></figcaption></figure>
     </a>
 
-    <a class="work off2 r169 rv" href="https://cre8tive.onfabrik.com/portfolio/logofolio" target="_blank" rel="noopener">
-      <figure><div class="frame"><img data-plx="0.06" data-img="img-22" alt="Logofolio. Selected logo work" loading="lazy"></div>
+    <a class="work off2 r169 rv" href="#/project/logofolio">
+      <figure><div class="frame"><img data-plx="0.06" data-img="21" alt="Logofolio. Selected logo work" loading="lazy"></div>
       <figcaption><span class="n">21</span><h3>Logofolio</h3><span class="disc">Selected marks</span></figcaption></figure>
     </a>
   </div>
@@ -337,35 +387,35 @@ a{color:inherit;text-decoration:none}
   </div>
 
   <div class="grid">
-    <a class="work w8 r32 rv" href="https://cre8tive.onfabrik.com/portfolio/fluir" target="_blank" rel="noopener">
-      <figure><div class="frame"><img data-plx="0.07" data-img="img-23" alt="Fluir. Surreal surf illustration with palms and waves" loading="lazy"></div>
+    <a class="work w8 r32 rv" href="#/project/fluir">
+      <figure><div class="frame"><img data-plx="0.07" data-img="22" alt="Fluir. Surreal surf illustration with palms and waves" loading="lazy"></div>
       <figcaption><span class="n">22</span><h3>Fluir</h3><span class="disc">Illustration</span></figcaption></figure>
     </a>
-    <a class="work w4 r34 lift rv" href="https://cre8tive.onfabrik.com/portfolio/3d-illustration" target="_blank" rel="noopener">
-      <figure><div class="frame"><img data-plx="0.10" data-img="img-24" alt="Nice to meat you. Lettering made of raw meat on a wooden board" loading="lazy"></div>
+    <a class="work w4 r34 lift rv" href="#/project/illu3d">
+      <figure><div class="frame"><img data-plx="0.10" data-img="23" alt="Nice to meat you. Lettering made of raw meat on a wooden board" loading="lazy"></div>
       <figcaption><span class="n">23</span><h3>3D Illustration</h3><span class="disc">Lettering in 3D</span></figcaption></figure>
     </a>
 
-    <a class="work w6 r43 rv" href="https://cre8tive.onfabrik.com/portfolio/cgi-1" target="_blank" rel="noopener">
-      <figure><div class="frame"><img data-plx="0.08" data-img="img-25" alt="CGI terrace scene with patterned parasol and city view" loading="lazy"></div>
+    <a class="work w6 r43 rv" href="#/project/cgi">
+      <figure><div class="frame"><img data-plx="0.08" data-img="24" alt="CGI terrace scene with patterned parasol and city view" loading="lazy"></div>
       <figcaption><span class="n">24</span><h3>CGI</h3><span class="disc">Scene building</span></figcaption></figure>
     </a>
-    <a class="work w6 r43 lift rv" href="https://cre8tive.onfabrik.com/portfolio/vector-illustrations" target="_blank" rel="noopener">
-      <figure><div class="frame"><img data-plx="0.08" data-img="img-26" alt="Vector illustration of blue mechanical parts" loading="lazy"></div>
+    <a class="work w6 r43 lift rv" href="#/project/vector">
+      <figure><div class="frame"><img data-plx="0.08" data-img="25" alt="Vector illustration of blue mechanical parts" loading="lazy"></div>
       <figcaption><span class="n">25</span><h3>Vector Illustrations</h3><span class="disc">Vector</span></figcaption></figure>
     </a>
 
-    <a class="work w7 r169 rv" href="https://cre8tive.onfabrik.com/portfolio/tnt-snowpiercer" target="_blank" rel="noopener">
-      <figure><div class="frame"><img data-plx="0.07" data-img="img-27" alt="TNT Snowpiercer key art inside a train tunnel" loading="lazy"></div>
+    <a class="work w7 r169 rv" href="#/project/snowpiercer">
+      <figure><div class="frame"><img data-plx="0.07" data-img="26" alt="TNT Snowpiercer key art inside a train tunnel" loading="lazy"></div>
       <figcaption><span class="n">26</span><h3>TNT Snowpiercer</h3><span class="disc">Key art</span></figcaption></figure>
     </a>
-    <a class="work w5 r43 lift rv" href="https://cre8tive.onfabrik.com/portfolio/from-the-scratch" target="_blank" rel="noopener">
-      <figure><div class="frame"><img data-plx="0.09" data-img="img-28" alt="3D rendering of a restaurant interior at dusk with mountain view" loading="lazy"></div>
+    <a class="work w5 r43 lift rv" href="#/project/rendering3d">
+      <figure><div class="frame"><img data-plx="0.09" data-img="27" alt="3D rendering of a restaurant interior at dusk with mountain view" loading="lazy"></div>
       <figcaption><span class="n">27</span><h3>3D Rendering</h3><span class="disc">Interior</span></figcaption></figure>
     </a>
 
-    <a class="work off1 r219 rv" href="https://cre8tive.onfabrik.com/portfolio/palmera-collection" target="_blank" rel="noopener">
-      <figure><div class="frame"><img data-plx="0.06" data-img="img-29" alt="Palmera Collection outdoor restaurant furniture" loading="lazy"></div>
+    <a class="work off1 r219 rv" href="#/project/palmera">
+      <figure><div class="frame"><img data-plx="0.06" data-img="28" alt="Palmera Collection outdoor restaurant furniture" loading="lazy"></div>
       <figcaption><span class="n">28</span><h3>Palmera Collection</h3><span class="disc">Furniture CGI</span></figcaption></figure>
     </a>
   </div>
@@ -385,25 +435,25 @@ a{color:inherit;text-decoration:none}
 
     <div class="reels">
       <a class="work reel rv" href="https://www.instagram.com/reel/DhYnc-mzewx/" target="_blank" rel="noopener">
-        <figure><div class="frame"><img data-plx="0.08" data-img="img-30" alt="Uber Eats rider in the Tour de France peloton, AI film frame" loading="lazy">
+        <figure><div class="frame"><img data-plx="0.08" data-img="29" alt="Uber Eats rider in the Tour de France peloton, AI film frame" loading="lazy">
           <span class="handle">@alquimia_ai</span>
           <span class="play"><svg width="14" height="16" viewBox="0 0 14 16" fill="currentColor" aria-hidden="true"><path d="M0 0 L14 8 L0 16 Z"/></svg></span></div>
         <figcaption><span class="n">29</span><h3>Uber Eats Rider</h3><span class="disc">Tour de France</span></figcaption></figure>
       </a>
       <a class="work reel rv" href="https://www.instagram.com/reel/DhWxA0jvyw6/" target="_blank" rel="noopener">
-        <figure><div class="frame"><img data-plx="0.11" data-img="img-31" alt="Ctrl+Z da Alma, AI film frame" loading="lazy">
+        <figure><div class="frame"><img data-plx="0.11" data-img="30" alt="Ctrl+Z da Alma, AI film frame" loading="lazy">
           <span class="handle">@alquimia_ai</span>
           <span class="play"><svg width="14" height="16" viewBox="0 0 14 16" fill="currentColor" aria-hidden="true"><path d="M0 0 L14 8 L0 16 Z"/></svg></span></div>
         <figcaption><span class="n">30</span><h3>Ctrl+Z da Alma</h3><span class="disc">AI film</span></figcaption></figure>
       </a>
       <a class="work reel rv" href="https://www.instagram.com/reel/DhV-lOuO21Q/" target="_blank" rel="noopener">
-        <figure><div class="frame"><img data-plx="0.08" data-img="img-32" alt="Electric reindeer charging a car on Christmas Eve, AI film frame" loading="lazy">
+        <figure><div class="frame"><img data-plx="0.08" data-img="31" alt="Electric reindeer charging a car on Christmas Eve, AI film frame" loading="lazy">
           <span class="handle">@alquimia_ai</span>
           <span class="play"><svg width="14" height="16" viewBox="0 0 14 16" fill="currentColor" aria-hidden="true"><path d="M0 0 L14 8 L0 16 Z"/></svg></span></div>
         <figcaption><span class="n">31</span><h3>EV Reindeer</h3><span class="disc">Christmas Eve</span></figcaption></figure>
       </a>
       <a class="work reel rv" href="https://www.instagram.com/reel/DhTgBf2zrRm/" target="_blank" rel="noopener">
-        <figure><div class="frame"><img data-plx="0.11" data-img="img-33" alt="Christmas snowman, AI film frame" loading="lazy">
+        <figure><div class="frame"><img data-plx="0.11" data-img="32" alt="Christmas snowman, AI film frame" loading="lazy">
           <span class="handle">@alquimia_ai</span>
           <span class="play"><svg width="14" height="16" viewBox="0 0 14 16" fill="currentColor" aria-hidden="true"><path d="M0 0 L14 8 L0 16 Z"/></svg></span></div>
         <figcaption><span class="n">32</span><h3>Snowman</h3><span class="disc">Christmas</span></figcaption></figure>
@@ -411,16 +461,16 @@ a{color:inherit;text-decoration:none}
     </div>
 
     <div class="grid" style="margin-top:clamp(44px,6vw,80px)">
-      <a class="work w6 r169 rv" href="https://cre8tive.onfabrik.com/portfolio/salita-3d-animation" target="_blank" rel="noopener">
-        <figure><div class="frame"><img data-plx="0.07" data-img="img-34" alt="Salita 3D animation frame with outdoor sofas" loading="lazy"></div>
+      <a class="work w6 r169 rv" href="#/project/salita">
+        <figure><div class="frame"><img data-plx="0.07" data-img="33" alt="Salita 3D animation frame with outdoor sofas" loading="lazy"></div>
         <figcaption><span class="n">33</span><h3>Salita</h3><span class="disc">3D animation</span></figcaption></figure>
       </a>
-      <a class="work w6 r169 lift rv" href="https://cre8tive.onfabrik.com/portfolio/meanwhile-on-another-planet" target="_blank" rel="noopener">
-        <figure><div class="frame"><img data-plx="0.07" data-img="img-35" alt="Quixel Megascans animation frame with astronauts" loading="lazy"></div>
+      <a class="work w6 r169 lift rv" href="#/project/quixel">
+        <figure><div class="frame"><img data-plx="0.07" data-img="34" alt="Quixel Megascans animation frame with astronauts" loading="lazy"></div>
         <figcaption><span class="n">34</span><h3>Quixel Megascans</h3><span class="disc">Animation</span></figcaption></figure>
       </a>
-      <a class="work off3 r169 rv" href="https://cre8tive.onfabrik.com/portfolio/3d-animation-nsm" target="_blank" rel="noopener">
-        <figure><div class="frame"><img data-plx="0.07" data-img="img-36" alt="NSM 3D animation frame. Parasol and loungers by a mountain lake" loading="lazy"></div>
+      <a class="work off3 r169 rv" href="#/project/nsm">
+        <figure><div class="frame"><img data-plx="0.07" data-img="35" alt="NSM 3D animation frame. Parasol and loungers by a mountain lake" loading="lazy"></div>
         <figcaption><span class="n">35</span><h3>NSM</h3><span class="disc">3D animation</span></figcaption></figure>
       </a>
     </div>
@@ -437,25 +487,25 @@ a{color:inherit;text-decoration:none}
     </div>
 
     <div class="grid">
-      <a class="work w5 r11 rv" href="https://cre8tive.onfabrik.com/portfolio/ai-nike-gallery" target="_blank" rel="noopener">
-        <figure><div class="frame"><img data-plx="0.09" data-img="img-37" alt="AI Nike Gallery. Neon swoosh inside coral like growth" loading="lazy"></div>
+      <a class="work w5 r11 rv" href="#/project/nike">
+        <figure><div class="frame"><img data-plx="0.09" data-img="36" alt="AI Nike Gallery. Neon swoosh inside coral like growth" loading="lazy"></div>
         <figcaption><span class="n">36</span><h3>AI Nike Gallery</h3><span class="disc">AI gallery</span></figcaption></figure>
       </a>
-      <a class="work w4 r34 lift rv" href="https://cre8tive.onfabrik.com/portfolio/ai-kaws-tribute" target="_blank" rel="noopener">
-        <figure><div class="frame"><img data-plx="0.10" data-img="img-38" alt="AI KAWS tribute figure in red" loading="lazy"></div>
+      <a class="work w4 r34 lift rv" href="#/project/kaws">
+        <figure><div class="frame"><img data-plx="0.10" data-img="37" alt="AI KAWS tribute figure in red" loading="lazy"></div>
         <figcaption><span class="n">37</span><h3>AI KAWS Tribute</h3><span class="disc">Tribute</span></figcaption></figure>
       </a>
-      <a class="work w3 r34 rv" href="https://cre8tive.onfabrik.com/portfolio/mosaic-tiles" target="_blank" rel="noopener">
-        <figure><div class="frame"><img data-plx="0.10" data-img="img-39" alt="MosAIc Tiles. Astronaut portrait in blue ceramic tiles" loading="lazy"></div>
+      <a class="work w3 r34 rv" href="#/project/mosaic">
+        <figure><div class="frame"><img data-plx="0.10" data-img="38" alt="MosAIc Tiles. Astronaut portrait in blue ceramic tiles" loading="lazy"></div>
         <figcaption><span class="n">38</span><h3>MosAIc Tiles</h3><span class="disc">Tile study</span></figcaption></figure>
       </a>
 
-      <a class="work w6 r11 rv" href="https://cre8tive.onfabrik.com/portfolio/ai-experiment-ii" target="_blank" rel="noopener">
-        <figure><div class="frame"><img data-plx="0.08" data-img="img-40" alt="A EYE Experiment II. An eye inside colored smoke" loading="lazy"></div>
+      <a class="work w6 r11 rv" href="#/project/aeye">
+        <figure><div class="frame"><img data-plx="0.08" data-img="39" alt="A EYE Experiment II. An eye inside colored smoke" loading="lazy"></div>
         <figcaption><span class="n">39</span><h3>A EYE Experiment II</h3><span class="disc">Experiment</span></figcaption></figure>
       </a>
-      <a class="work w6 r11 lift rv" href="https://cre8tive.onfabrik.com/portfolio/faices" target="_blank" rel="noopener">
-        <figure><div class="frame"><img data-plx="0.08" data-img="img-41" alt="AFFaiR. Portrait with gold and black liquid forms" loading="lazy"></div>
+      <a class="work w6 r11 lift rv" href="#/project/affair">
+        <figure><div class="frame"><img data-plx="0.08" data-img="40" alt="AFFaiR. Portrait with gold and black liquid forms" loading="lazy"></div>
         <figcaption><span class="n">40</span><h3>AFFaiR</h3><span class="disc">AI portrait</span></figcaption></figure>
       </a>
     </div>
@@ -472,7 +522,7 @@ a{color:inherit;text-decoration:none}
     <dl class="facts">
       <div><dt>Focus</dt><dd>Product visualization, furniture and architectural shade, archviz</dd></div>
       <div><dt>Tools</dt><dd>Cinema 4D, Redshift, Photoshop, Illustrator, AI image and video workflows</dd></div>
-      <div><dt>Clients in this selection</dt><dd>TUUCI, Martha Stewart, Santander, Adidas, HP, CNA, Bohemia, Atlanta Hawks</dd></div>
+      <div><dt>Clients in this selection</dt><dd>TUUCI, Martha Stewart, Santander, Adidas, CNA, Bohemia, Atlanta Hawks</dd></div>
       <div><dt>Awards</dt><dd>El Ojo, Wave, ABEMD</dd></div>
       <div><dt>Based in</dt><dd>Miami / Aventura, Florida. Remote across US time zones</dd></div>
     </dl>
@@ -487,13 +537,16 @@ a{color:inherit;text-decoration:none}
   <div class="foot">
     <span>Paulo Righini · Miami, Florida</span>
     <nav aria-label="Profiles">
-      <a href="https://www.artstation.com/pauloflatau" target="_blank" rel="noopener">ArtStation</a>
-      <a href="https://cre8tive.onfabrik.com" target="_blank" rel="noopener">cre8tive.onfabrik.com</a>
       <a href="https://www.linkedin.com/in/paulo-righini-41137b11" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://www.instagram.com/alquimia_ai/" target="_blank" rel="noopener">Instagram @alquimia_ai</a>
     </nav>
   </div>
 </footer>
+
+</main>
+
+<div id="project" hidden></div>
+<div id="lightbox" hidden role="dialog" aria-label="Image viewer"></div>
 
 <script>
 (function(){
@@ -573,5 +626,127 @@ a{color:inherit;text-decoration:none}
   frame();
 })();
 </script>
-<script src="data-1.js"></script><script src="data-2.js"></script><script src="data-3.js"></script><script src="data-4.js"></script><script src="data-5.js"></script><script src="data-6.js"></script><script src="data-7.js"></script><script src="data-8.js"></script><script src="data-9.js"></script><script src="data-10.js"></script><script src="data-11.js"></script><script>document.querySelectorAll("[data-img]").forEach(function(el){el.src=window.IMG[el.dataset.img];});</script></body>
+
+<script>
+(function(){
+  var PROJECTS = [{"slug": "canyon", "num": "01", "title": "Tuuci Canyon Crue Chair", "disc": "Archviz, 99% 3D", "chapter": "01 · Product Visualization", "chapterId": "product", "intro": "Outdoor kitchen and seating rendered in 3D.", "images": [{"src": window.IMG[41], "w": 1600, "h": 800}], "vimeos": []}, {"slug": "daybed", "num": "02", "title": "Daybed", "disc": "Furniture 3D", "chapter": "01 · Product Visualization", "chapterId": "product", "intro": "", "images": [{"src": window.IMG[42], "w": 1600, "h": 900}, {"src": window.IMG[43], "w": 1600, "h": 900}, {"src": window.IMG[44], "w": 1600, "h": 900}], "vimeos": []}, {"slug": "greenhouse", "num": "03", "title": "Martha Stewart Greenhouse", "disc": "In situ render", "chapter": "01 · Product Visualization", "chapterId": "product", "intro": "", "images": [{"src": window.IMG[45], "w": 1600, "h": 996}, {"src": window.IMG[46], "w": 1600, "h": 996}], "vimeos": []}, {"slug": "cupola", "num": "04", "title": "Cupola Tuuci", "disc": "Parasol, poolside", "chapter": "01 · Product Visualization", "chapterId": "product", "intro": "Cupola parasols over sun loungers beside a pool.", "images": [{"src": window.IMG[47], "w": 1600, "h": 1131}], "vimeos": []}, {"slug": "gather", "num": "05", "title": "Gather Collection Furniture", "disc": "Product photography, in 3D", "chapter": "01 · Product Visualization", "chapterId": "product", "intro": "Gather Collection bamboo bench under a parasol against a green wall.", "images": [{"src": window.IMG[48], "w": 1600, "h": 890}, {"src": window.IMG[49], "w": 1600, "h": 890}, {"src": window.IMG[50], "w": 1600, "h": 640}], "vimeos": []}, {"slug": "sola", "num": "06", "title": "Sola Sun Lounger", "disc": "Furniture 3D", "chapter": "01 · Product Visualization", "chapterId": "product", "intro": "", "images": [{"src": window.IMG[51], "w": 1600, "h": 1120}, {"src": window.IMG[52], "w": 1600, "h": 800}, {"src": window.IMG[53], "w": 1600, "h": 1120}], "vimeos": []}, {"slug": "cupola-parasol", "num": "07", "title": "Cupola Parasol", "disc": "English garden, lakeside", "chapter": "01 · Product Visualization", "chapterId": "product", "intro": "", "images": [{"src": window.IMG[54], "w": 1600, "h": 900}], "vimeos": []}, {"slug": "sofa", "num": "08", "title": "Sofa Tuuci", "disc": "Collection render", "chapter": "01 · Product Visualization", "chapterId": "product", "intro": "Outdoor sofa collection in a garden with sculpted hedges.", "images": [{"src": window.IMG[55], "w": 1600, "h": 1164}, {"src": window.IMG[56], "w": 1600, "h": 769}], "vimeos": []}, {"slug": "umbrellas", "num": "09", "title": "Umbrellas In-situation", "disc": "Furniture collection", "chapter": "01 · Product Visualization", "chapterId": "product", "intro": "Scalloped parasol over cafe tables in a garden.", "images": [{"src": window.IMG[57], "w": 1600, "h": 1010}, {"src": window.IMG[58], "w": 1600, "h": 860}, {"src": window.IMG[59], "w": 1600, "h": 728}, {"src": window.IMG[60], "w": 1600, "h": 1067}], "vimeos": []}, {"slug": "double-lounge", "num": "10", "title": "Double Sun Lounge", "disc": "Golden hour", "chapter": "01 · Product Visualization", "chapterId": "product", "intro": "", "images": [{"src": window.IMG[61], "w": 1600, "h": 900}, {"src": window.IMG[62], "w": 1600, "h": 1440}, {"src": window.IMG[63], "w": 1600, "h": 1440}, {"src": window.IMG[64], "w": 1600, "h": 900}], "vimeos": []}, {"slug": "cabana", "num": "11", "title": "Pergola Cabana", "disc": "3D renderings", "chapter": "01 · Product Visualization", "chapterId": "product", "intro": "", "images": [{"src": window.IMG[65], "w": 1600, "h": 724}, {"src": window.IMG[66], "w": 1600, "h": 724}], "vimeos": []}, {"slug": "teak", "num": "12", "title": "Umbrella, Natural Teak", "disc": "Detail rendering", "chapter": "01 · Product Visualization", "chapterId": "product", "intro": "Natural teak parasol frame seen from below, white render.", "images": [{"src": window.IMG[67], "w": 1600, "h": 900}, {"src": window.IMG[68], "w": 1600, "h": 900}, {"src": window.IMG[69], "w": 1600, "h": 900}], "vimeos": []}, {"slug": "santander", "num": "13", "title": "Santander Direct", "disc": "Campaign", "chapter": "02 · Branding and Campaigns", "chapterId": "branding", "intro": "", "images": [{"src": window.IMG[70], "w": 1600, "h": 1227}, {"src": window.IMG[71], "w": 1600, "h": 1227}, {"src": window.IMG[72], "w": 1600, "h": 1227}], "vimeos": []}, {"slug": "adidas", "num": "14", "title": "Adidas", "disc": "Key visual", "chapter": "02 · Branding and Campaigns", "chapterId": "branding", "intro": "A slice of cake with three stripes.", "images": [{"src": window.IMG[73], "w": 1280, "h": 692}], "vimeos": []}, {"slug": "hawks", "num": "15", "title": "Atlanta Hawks", "disc": "Branding", "chapter": "02 · Branding and Campaigns", "chapterId": "branding", "intro": "", "images": [{"src": window.IMG[74], "w": 1600, "h": 1067}, {"src": window.IMG[75], "w": 1600, "h": 1067}, {"src": window.IMG[76], "w": 1600, "h": 1101}], "vimeos": []}, {"slug": "tuuci-catalog", "num": "16", "title": "TUUCI Catalog", "disc": "Print catalog", "chapter": "02 · Branding and Campaigns", "chapterId": "branding", "intro": "Printed catalogs with a black cover, Made in Miami.", "images": [{"src": window.IMG[77], "w": 1920, "h": 1080}], "vimeos": []}, {"slug": "cna", "num": "17", "title": "CNA", "disc": "Print campaign", "chapter": "02 · Branding and Campaigns", "chapterId": "branding", "intro": "", "images": [{"src": window.IMG[78], "w": 1280, "h": 854}, {"src": window.IMG[79], "w": 1274, "h": 973}, {"src": window.IMG[80], "w": 1280, "h": 980}, {"src": window.IMG[81], "w": 1274, "h": 973}, {"src": window.IMG[82], "w": 1274, "h": 963}], "vimeos": ["294165722"]}, {"slug": "bohemia", "num": "18", "title": "Bohemia Beer", "disc": "Editorial", "chapter": "02 · Branding and Campaigns", "chapterId": "branding", "intro": "", "images": [{"src": window.IMG[83], "w": 770, "h": 980}, {"src": window.IMG[84], "w": 770, "h": 969}, {"src": window.IMG[85], "w": 770, "h": 980}, {"src": window.IMG[86], "w": 770, "h": 980}, {"src": window.IMG[87], "w": 1600, "h": 1010}], "vimeos": []}, {"slug": "viva", "num": "19", "title": "VIVA SKY", "disc": "Identity", "chapter": "02 · Branding and Campaigns", "chapterId": "branding", "intro": "", "images": [{"src": window.IMG[88], "w": 1280, "h": 720}, {"src": window.IMG[89], "w": 1280, "h": 388}, {"src": window.IMG[90], "w": 1280, "h": 720}, {"src": window.IMG[91], "w": 1600, "h": 900}, {"src": window.IMG[92], "w": 1600, "h": 1067}], "vimeos": []}, {"slug": "stationery", "num": "20", "title": "Stationery Branding", "disc": "Identity system", "chapter": "02 · Branding and Campaigns", "chapterId": "branding", "intro": "", "images": [{"src": window.IMG[93], "w": 1600, "h": 1262}, {"src": window.IMG[94], "w": 1600, "h": 1262}], "vimeos": []}, {"slug": "logofolio", "num": "21", "title": "Logofolio", "disc": "Selected marks", "chapter": "02 · Branding and Campaigns", "chapterId": "branding", "intro": "Selected logo work.", "images": [{"src": window.IMG[95], "w": 1280, "h": 801}, {"src": window.IMG[96], "w": 1280, "h": 801}, {"src": window.IMG[97], "w": 1280, "h": 801}, {"src": window.IMG[98], "w": 1600, "h": 1002}, {"src": window.IMG[99], "w": 1600, "h": 1002}, {"src": window.IMG[100], "w": 1600, "h": 1002}, {"src": window.IMG[101], "w": 1600, "h": 1002}, {"src": window.IMG[102], "w": 1600, "h": 1002}, {"src": window.IMG[103], "w": 1600, "h": 1002}, {"src": window.IMG[104], "w": 1600, "h": 1002}, {"src": window.IMG[105], "w": 1600, "h": 1002}, {"src": window.IMG[106], "w": 1600, "h": 1002}, {"src": window.IMG[107], "w": 1600, "h": 1002}, {"src": window.IMG[108], "w": 1600, "h": 1002}], "vimeos": []}, {"slug": "fluir", "num": "22", "title": "Fluir", "disc": "Illustration", "chapter": "03 · Illustration and CGI", "chapterId": "illustration", "intro": "Surreal surf illustration with palms and waves.", "images": [{"src": window.IMG[109], "w": 1600, "h": 934}, {"src": window.IMG[110], "w": 1600, "h": 936}], "vimeos": []}, {"slug": "illu3d", "num": "23", "title": "3D Illustration", "disc": "Lettering in 3D", "chapter": "03 · Illustration and CGI", "chapterId": "illustration", "intro": "Lettering made of raw meat on a wooden board.", "images": [{"src": window.IMG[111], "w": 1100, "h": 877}, {"src": window.IMG[112], "w": 1100, "h": 1044}, {"src": window.IMG[113], "w": 1100, "h": 1044}, {"src": window.IMG[114], "w": 1100, "h": 1044}], "vimeos": []}, {"slug": "cgi", "num": "24", "title": "CGI", "disc": "Scene building", "chapter": "03 · Illustration and CGI", "chapterId": "illustration", "intro": "", "images": [{"src": window.IMG[115], "w": 1600, "h": 1370}, {"src": window.IMG[116], "w": 1600, "h": 1370}, {"src": window.IMG[117], "w": 1600, "h": 960}, {"src": window.IMG[118], "w": 1600, "h": 960}, {"src": window.IMG[119], "w": 1600, "h": 1068}, {"src": window.IMG[120], "w": 1600, "h": 1067}], "vimeos": []}, {"slug": "vector", "num": "25", "title": "Vector Illustrations", "disc": "Vector", "chapter": "03 · Illustration and CGI", "chapterId": "illustration", "intro": "Vector illustration of blue mechanical parts.", "images": [{"src": window.IMG[121], "w": 1600, "h": 936}, {"src": window.IMG[122], "w": 1600, "h": 936}, {"src": window.IMG[123], "w": 1600, "h": 936}, {"src": window.IMG[124], "w": 1600, "h": 936}, {"src": window.IMG[125], "w": 1600, "h": 936}, {"src": window.IMG[126], "w": 1600, "h": 875}, {"src": window.IMG[127], "w": 1600, "h": 875}], "vimeos": []}, {"slug": "snowpiercer", "num": "26", "title": "TNT Snowpiercer", "disc": "Key art", "chapter": "03 · Illustration and CGI", "chapterId": "illustration", "intro": "", "images": [{"src": window.IMG[128], "w": 1600, "h": 872}, {"src": window.IMG[129], "w": 1600, "h": 872}, {"src": window.IMG[130], "w": 1600, "h": 900}, {"src": window.IMG[131], "w": 1600, "h": 900}], "vimeos": []}, {"slug": "rendering3d", "num": "27", "title": "3D Rendering", "disc": "Interior", "chapter": "03 · Illustration and CGI", "chapterId": "illustration", "intro": "", "images": [{"src": window.IMG[132], "w": 1280, "h": 640}, {"src": window.IMG[133], "w": 1280, "h": 580}, {"src": window.IMG[134], "w": 1280, "h": 580}, {"src": window.IMG[135], "w": 1600, "h": 725}, {"src": window.IMG[136], "w": 1600, "h": 725}, {"src": window.IMG[137], "w": 1600, "h": 1200}, {"src": window.IMG[138], "w": 1600, "h": 800}, {"src": window.IMG[139], "w": 1600, "h": 800}, {"src": window.IMG[140], "w": 1600, "h": 800}], "vimeos": []}, {"slug": "palmera", "num": "28", "title": "Palmera Collection", "disc": "Furniture CGI", "chapter": "03 · Illustration and CGI", "chapterId": "illustration", "intro": "", "images": [{"src": window.IMG[141], "w": 1600, "h": 900}], "vimeos": ["785096040"]}, {"slug": "salita", "num": "33", "title": "Salita", "disc": "3D animation", "chapter": "04 · Motion and AI Film", "chapterId": "motion", "intro": "", "images": [{"src": window.IMG[142], "w": 1600, "h": 900}], "vimeos": ["670855827"]}, {"slug": "quixel", "num": "34", "title": "Quixel Megascans", "disc": "Animation", "chapter": "04 · Motion and AI Film", "chapterId": "motion", "intro": "", "images": [{"src": window.IMG[143], "w": 1280, "h": 960}], "vimeos": ["795916199"]}, {"slug": "nsm", "num": "35", "title": "NSM", "disc": "3D animation", "chapter": "04 · Motion and AI Film", "chapterId": "motion", "intro": "Parasol and loungers by a mountain lake.", "images": [{"src": window.IMG[144], "w": 1600, "h": 900}], "vimeos": ["670880285"]}, {"slug": "nike", "num": "36", "title": "AI Nike Gallery", "disc": "AI gallery", "chapter": "05 · AI Experiments", "chapterId": "ai", "intro": "Neon swoosh inside coral like growth.", "images": [{"src": window.IMG[145], "w": 1024, "h": 1024}, {"src": window.IMG[146], "w": 1024, "h": 1024}, {"src": window.IMG[147], "w": 1024, "h": 1024}, {"src": window.IMG[148], "w": 1024, "h": 1024}, {"src": window.IMG[149], "w": 1024, "h": 1024}, {"src": window.IMG[150], "w": 1024, "h": 1024}, {"src": window.IMG[151], "w": 1024, "h": 1024}, {"src": window.IMG[152], "w": 1024, "h": 1024}, {"src": window.IMG[153], "w": 1024, "h": 1024}, {"src": window.IMG[154], "w": 1024, "h": 1024}, {"src": window.IMG[155], "w": 1024, "h": 1024}], "vimeos": []}, {"slug": "kaws", "num": "37", "title": "AI KAWS Tribute", "disc": "Tribute", "chapter": "05 · AI Experiments", "chapterId": "ai", "intro": "", "images": [{"src": window.IMG[156], "w": 996, "h": 1280}, {"src": window.IMG[157], "w": 996, "h": 1280}, {"src": window.IMG[158], "w": 996, "h": 1280}, {"src": window.IMG[159], "w": 1244, "h": 1600}, {"src": window.IMG[160], "w": 1244, "h": 1600}, {"src": window.IMG[161], "w": 1244, "h": 1600}, {"src": window.IMG[162], "w": 1244, "h": 1600}, {"src": window.IMG[163], "w": 1244, "h": 1600}, {"src": window.IMG[164], "w": 1244, "h": 1600}, {"src": window.IMG[165], "w": 1244, "h": 1600}, {"src": window.IMG[166], "w": 1244, "h": 1600}, {"src": window.IMG[167], "w": 1244, "h": 1600}, {"src": window.IMG[168], "w": 1244, "h": 1600}, {"src": window.IMG[169], "w": 1244, "h": 1600}, {"src": window.IMG[170], "w": 1244, "h": 1600}, {"src": window.IMG[171], "w": 1244, "h": 1600}], "vimeos": []}, {"slug": "mosaic", "num": "38", "title": "MosAIc Tiles", "disc": "Tile study", "chapter": "05 · AI Experiments", "chapterId": "ai", "intro": "Astronaut portrait in blue ceramic tiles.", "images": [{"src": window.IMG[172], "w": 1600, "h": 1600}, {"src": window.IMG[173], "w": 1600, "h": 1600}, {"src": window.IMG[174], "w": 1600, "h": 1600}, {"src": window.IMG[175], "w": 1600, "h": 1600}, {"src": window.IMG[176], "w": 1600, "h": 1600}, {"src": window.IMG[177], "w": 1600, "h": 1600}, {"src": window.IMG[178], "w": 1600, "h": 1600}], "vimeos": []}, {"slug": "aeye", "num": "39", "title": "A EYE Experiment II", "disc": "Experiment", "chapter": "05 · AI Experiments", "chapterId": "ai", "intro": "An eye inside colored smoke.", "images": [{"src": window.IMG[179], "w": 1024, "h": 1024}, {"src": window.IMG[180], "w": 1024, "h": 1024}, {"src": window.IMG[181], "w": 1024, "h": 1024}, {"src": window.IMG[182], "w": 1600, "h": 1600}, {"src": window.IMG[183], "w": 1600, "h": 1600}, {"src": window.IMG[184], "w": 1600, "h": 1600}, {"src": window.IMG[185], "w": 1600, "h": 1600}, {"src": window.IMG[186], "w": 1600, "h": 1600}, {"src": window.IMG[187], "w": 1600, "h": 1600}, {"src": window.IMG[188], "w": 1600, "h": 1600}, {"src": window.IMG[189], "w": 1600, "h": 1600}, {"src": window.IMG[190], "w": 1600, "h": 1600}, {"src": window.IMG[191], "w": 1600, "h": 1600}, {"src": window.IMG[192], "w": 1600, "h": 1600}, {"src": window.IMG[193], "w": 1600, "h": 1600}, {"src": window.IMG[194], "w": 1600, "h": 1600}], "vimeos": []}, {"slug": "affair", "num": "40", "title": "AFFaiR", "disc": "AI portrait", "chapter": "05 · AI Experiments", "chapterId": "ai", "intro": "Portrait with gold and black liquid forms.", "images": [{"src": window.IMG[195], "w": 1244, "h": 1600}, {"src": window.IMG[196], "w": 1244, "h": 1600}, {"src": window.IMG[197], "w": 1600, "h": 1600}, {"src": window.IMG[198], "w": 1600, "h": 1600}, {"src": window.IMG[199], "w": 1600, "h": 1600}, {"src": window.IMG[200], "w": 1600, "h": 1600}, {"src": window.IMG[201], "w": 1600, "h": 1600}, {"src": window.IMG[202], "w": 1600, "h": 1600}], "vimeos": []}];
+  var bySlug = {};
+  PROJECTS.forEach(function(p,i){ p.i = i; bySlug[p.slug] = p; });
+  var home = document.getElementById("home");
+  var view = document.getElementById("project");
+  var lb = document.getElementById("lightbox");
+  var homeScroll = 0, current = null, lbIndex = 0;
+  var HOME_TITLE = document.title;
+
+  function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;"); }
+
+  function figure(p, img, idx, cls){
+    return '<figure class="'+cls+'"><div class="ph" data-lb="'+idx+'" role="button" tabindex="0" aria-label="Enlarge image '+(idx+1)+'">'
+      + '<img src="'+img.src+'" alt="'+esc(p.title)+', image '+(idx+1)+' of '+p.images.length+'" width="'+img.w+'" height="'+img.h+'" '+(idx===0?'fetchpriority="high"':'loading="lazy"')+'>'
+      + '</div><figcaption><span>'+esc(p.title)+'</span><span>'+(idx+1)+' / '+p.images.length+'</span></figcaption></figure>';
+  }
+
+  function gallery(p){
+    var html = "", i = 0, flip = false;
+    while(i < p.images.length){
+      var a = p.images[i], ar = a.w / a.h;
+      var b = p.images[i+1];
+      if(ar < 1.12 && b && (b.w / b.h) < 1.12){
+        html += '<div class="pj-pair">' + figure(p,a,i,"") + figure(p,b,i+1,"") + '</div>';
+        i += 2;
+      } else if(ar >= 1.45){
+        html += figure(p,a,i,"pj-wide"); i += 1;
+      } else if(ar >= 1.12){
+        html += figure(p,a,i,"pj-mid" + (flip ? " r" : "")); flip = !flip; i += 1;
+      } else {
+        html += figure(p,a,i,"pj-single"); i += 1;
+      }
+    }
+    return html;
+  }
+
+  function render(p){
+    var prev = PROJECTS[(p.i - 1 + PROJECTS.length) % PROJECTS.length];
+    var next = PROJECTS[(p.i + 1) % PROJECTS.length];
+    var videos = p.vimeos.map(function(id){
+      return '<figure class="pj-wide"><div class="pj-video"><iframe src="https://player.vimeo.com/video/'+id+'?title=0&byline=0&portrait=0" title="'+esc(p.title)+' video" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>'
+        + '<figcaption><span>'+esc(p.title)+'</span><span>Film</span></figcaption></figure>';
+    }).join("");
+    view.innerHTML =
+      '<a class="pj-back" href="#'+p.chapterId+'">&larr; Back to index</a>'
+      + '<div class="pj-meta"><span class="n">Nº '+p.num+'</span><span>'+esc(p.chapter)+'</span><span>'+esc(p.disc)+'</span></div>'
+      + '<h1 class="pj-title">'+esc(p.title)+'</h1>'
+      + (p.intro ? '<p class="pj-intro">'+esc(p.intro)+'</p>' : '')
+      + '<div class="pj-gallery">' + videos + gallery(p) + '</div>'
+      + '<nav class="pj-nav" aria-label="More projects">'
+      +   '<a href="#/project/'+prev.slug+'"><span class="lbl">&larr; Previous · Nº '+prev.num+'</span><span class="t">'+esc(prev.title)+'</span></a>'
+      +   '<a class="next" href="#/project/'+next.slug+'"><span class="lbl">Next · Nº '+next.num+' &rarr;</span><span class="t">'+esc(next.title)+'</span></a>'
+      + '</nav>'
+      + '<div class="pj-foot"><span>Paulo Righini · Miami, Florida</span><a href="mailto:pauloflatau@gmail.com">pauloflatau@gmail.com</a></div>';
+    view.querySelectorAll("[data-lb]").forEach(function(el){
+      el.addEventListener("click", function(){ openLb(parseInt(el.getAttribute("data-lb"),10)); });
+      el.addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); openLb(parseInt(el.getAttribute("data-lb"),10)); } });
+    });
+  }
+
+  function openLb(idx){
+    if(!current) return;
+    lbIndex = (idx + current.images.length) % current.images.length;
+    var img = current.images[lbIndex];
+    lb.innerHTML = '<button class="lb-close" type="button">Close ✕</button>'
+      + '<div class="lb-stage"><img src="'+img.src+'" alt="'+esc(current.title)+', image '+(lbIndex+1)+'"></div>'
+      + '<div class="lb-bar"><button type="button" data-dir="-1">&larr; Prev</button>'
+      + '<span>'+esc(current.title)+' · '+(lbIndex+1)+' / '+current.images.length+'</span>'
+      + '<button type="button" data-dir="1">Next &rarr;</button></div>';
+    lb.hidden = false;
+    document.body.style.overflow = "hidden";
+    lb.querySelector(".lb-close").addEventListener("click", closeLb);
+    lb.querySelectorAll("[data-dir]").forEach(function(b){
+      b.addEventListener("click", function(){ openLb(lbIndex + parseInt(b.getAttribute("data-dir"),10)); });
+    });
+    lb.querySelector(".lb-stage").addEventListener("click", function(e){ if(e.target === this) closeLb(); });
+  }
+  function closeLb(){ lb.hidden = true; lb.innerHTML = ""; document.body.style.overflow = ""; }
+
+  document.addEventListener("keydown", function(e){
+    if(!lb.hidden){
+      if(e.key === "Escape") closeLb();
+      if(e.key === "ArrowRight") openLb(lbIndex + 1);
+      if(e.key === "ArrowLeft") openLb(lbIndex - 1);
+    } else if(current && e.key === "Escape"){
+      location.hash = current.chapterId;
+    }
+  });
+
+  function route(){
+    var m = location.hash.match(/^#\/project\/([\w-]+)$/);
+    var p = m ? bySlug[m[1]] : null;
+    if(p){
+      if(!current) homeScroll = window.scrollY;
+      current = p;
+      render(p);
+      view.hidden = false;
+      document.body.classList.add("in-project");
+      document.title = p.title + " · Paulo Righini";
+      window.scrollTo(0, 0);
+    } else if(current){
+      current = null;
+      closeLb();
+      view.hidden = true;
+      view.innerHTML = "";
+      document.body.classList.remove("in-project");
+      document.title = HOME_TITLE;
+      if(!location.hash || location.hash === "#top"){
+        window.scrollTo(0, homeScroll);
+      } else {
+        var t = document.querySelector(location.hash);
+        if(t) t.scrollIntoView();
+      }
+    }
+  }
+  window.addEventListener("hashchange", route);
+  route();
+})();
+</script>
+<script>document.querySelectorAll("[data-img]").forEach(el=>{const v=window.IMG[el.dataset.img];if(v){if(el.tagName==="LINK")el.href=v;else el.src=v;}});</script></body>
 </html>
