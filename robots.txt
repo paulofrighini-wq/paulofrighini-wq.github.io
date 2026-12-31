@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://paulofrighini-wq.github.io/sitemap.xml
