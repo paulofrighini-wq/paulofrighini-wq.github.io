@@ -255,6 +255,23 @@ body.in-project .bar{background:rgba(243,239,231,.94);color:var(--ink);backdrop-
 
 .pj-film-trio{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:700px){.pj-film-trio{grid-template-columns:1fr}}
+
+/* ---------- contact portrait ---------- */
+.contact{background:#0b2852}
+.contact-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,clamp(180px,27vw,370px));align-items:center;gap:clamp(28px,5vw,84px)}
+.contact-copy{min-width:0}
+.contact .big{font-family:"Archivo",Helvetica,Arial,sans-serif;font-weight:600;font-size:clamp(38px,5.6vw,82px);line-height:1.02;letter-spacing:-.04em;margin:18px 0 12px}
+.contact-lead{display:block}
+.contact .big em{display:block;font-family:"Newsreader",Georgia,serif;font-weight:300;font-size:1.38em;font-style:italic;line-height:.88;letter-spacing:-.015em;margin-top:.1em}
+.contact .small{color:#d1dced}
+.contact-portrait{width:100%;max-width:370px;justify-self:end;margin:0}
+.contact-portrait img{display:block;width:100%;height:auto;object-fit:contain}
+.contact .mail{overflow-wrap:anywhere}
+@media(max-width:760px){
+  .contact-inner{grid-template-columns:1fr;gap:32px}
+  .contact .big{font-size:clamp(38px,10.8vw,64px)}
+  .contact-portrait{width:min(100%,340px);justify-self:start}
+}
 </style>
 </head>
 <body>
@@ -619,9 +636,14 @@ body.in-project .bar{background:rgba(243,239,231,.94);color:var(--ink);backdrop-
 
 <!-- ============ CONTACT ============ -->
 <footer class="contact" id="contact">
-  <p class="small">Next project, next role, next render</p>
-  <p class="big" data-drift="0.04">Let us make<br><em>something real.</em></p>
-  <a class="mail" href="mailto:pauloflatau@gmail.com">pauloflatau@gmail.com</a>
+  <div class="contact-inner">
+    <div class="contact-copy">
+      <p class="small">Next project, next role, next render</p>
+      <p class="big"><span class="contact-lead">Let us make<br>something</span><em>real</em></p>
+      <a class="mail" href="mailto:pauloflatau@gmail.com">pauloflatau@gmail.com</a>
+    </div>
+    <figure class="contact-portrait"><img src="/images/paulo-footer.webp" alt="Paulo Righini seated in a blue studio portrait" width="943" height="1668" loading="lazy"></figure>
+  </div>
   <div class="foot">
     <span>Paulo Righini · Miami, Florida</span>
     <nav aria-label="Profiles">
