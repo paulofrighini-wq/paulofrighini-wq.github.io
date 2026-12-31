@@ -1,6 +1,5 @@
 (function(){
  const figures=Array.from(document.querySelectorAll(".pj-gallery [data-img]"));
- for(const img of figures){const src=window.IMG&&window.IMG[img.dataset.img];if(src)img.src=src;}
  const lb=document.getElementById("lightbox");let active=-1,trigger=null;
  const stage=lb.querySelector(".lb-stage img"), counter=lb.querySelector(".lb-count"), closeBtn=lb.querySelector(".lb-close");
  function show(i){if(!figures.length)return;active=(i+figures.length)%figures.length;const img=figures[active];stage.src=img.src;stage.alt=img.alt;counter.textContent=(active+1)+" / "+figures.length;lb.hidden=false;document.body.style.overflow="hidden";closeBtn.focus();}
