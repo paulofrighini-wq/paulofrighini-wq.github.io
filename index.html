@@ -256,26 +256,27 @@ body.in-project .bar{background:rgba(243,239,231,.94);color:var(--ink);backdrop-
 .pj-film-trio{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:700px){.pj-film-trio{grid-template-columns:1fr}}
 
-/* ---------- full-width studio contact composition ---------- */
-.contact{background:#071c40;padding:0;color:#f2eee1;overflow:hidden}
-.contact-stage{position:relative;display:flex;align-items:center;aspect-ratio:1944/404.5;min-height:205px;background:#071c40;isolation:isolate}
-.contact-visual{position:absolute;inset:0;z-index:-1;overflow:hidden}
-.contact-visual img{display:block;width:100%;height:100%;object-fit:cover;object-position:right top}
-.contact-copy{position:relative;width:min(58%,calc(var(--pad) + 800px));padding:clamp(16px,2.2vw,34px) clamp(16px,3vw,48px) clamp(16px,2.2vw,34px) var(--pad);min-width:0}
+/* ---------- compact studio contact composition with raised portrait ---------- */
+.contact{--portrait-width:27vw;--portrait-rise:11.88vw;background:#071c40;padding:0;color:#f2eee1;overflow:visible;margin-top:max(clamp(80px,11vw,150px),calc(var(--portrait-rise) + 32px))}
+.contact-stage{position:relative;display:flex;align-items:center;aspect-ratio:1944/404.5;min-height:205px;background:radial-gradient(ellipse at 84% 110%,#4689c8 0%,transparent 54%),linear-gradient(105deg,#071937 0%,#102f63 40%,#225da6 76%,#235b9e 100%);isolation:isolate;overflow:visible}
+.contact-visual{position:absolute;inset:0;z-index:1;overflow:visible;pointer-events:none}
+.contact-cutout{position:absolute;top:calc(0px - var(--portrait-rise));bottom:0;left:0;right:0;overflow:hidden}
+.contact-cutout img{position:absolute;top:0;right:8.2vw;display:block;width:var(--portrait-width);max-width:none;height:auto;object-fit:contain;object-position:top right}
+.contact-copy{position:relative;z-index:2;width:min(58%,calc(var(--pad) + 800px));padding:clamp(16px,2.2vw,34px) clamp(16px,3vw,48px) clamp(16px,2.2vw,34px) var(--pad);min-width:0}
 .contact .small{color:#d1dced}
 .contact .big{font-family:"Archivo",Helvetica,Arial,sans-serif;font-weight:600;font-size:clamp(30px,3.65vw,58px);line-height:1.12;letter-spacing:-.04em;white-space:nowrap;margin:10px 0 5px}
 .contact-lead{display:inline}
 .contact .big em{display:inline;font-family:"Newsreader",Georgia,serif;font-weight:300;font-size:1.18em;font-style:italic;line-height:1;letter-spacing:-.015em;margin:0;vertical-align:baseline}
 .contact a.mail{overflow-wrap:anywhere;font-size:clamp(16px,2vw,26px);margin-top:10px;padding:7px 0}
-.contact .foot{margin-top:0;padding:12px var(--pad) 16px;border-top:1px solid rgba(242,238,225,.28);background:#071c40;gap:6px 24px;font-size:12px}
+.contact .foot{position:relative;z-index:2;margin-top:0;padding:12px var(--pad) 16px;border-top:1px solid rgba(242,238,225,.28);background:#071c40;gap:6px 24px;font-size:12px}
 .contact .foot a{padding:4px 0}
 @media(max-width:980px){
-  .contact-stage{display:flex;flex-direction:column;align-items:stretch;aspect-ratio:auto;min-height:0}
-  .contact-copy{width:100%;padding:clamp(22px,4vw,33px) var(--pad) clamp(14px,2.5vw,21px);background:linear-gradient(180deg,#071c40 0%,#0e3263 68%,#245c9e 100%)}
+  .contact{--portrait-width:clamp(188px,55vw,450px);--portrait-rise:clamp(82.72px,24.2vw,198px)}
+  .contact-stage{display:flex;flex-direction:column;align-items:stretch;aspect-ratio:auto;min-height:0;background:linear-gradient(180deg,#286ab0 0%,#163e79 52%,#071c40 100%)}
+  .contact-copy{order:1;width:100%;padding:clamp(22px,4vw,33px) var(--pad) clamp(14px,2.5vw,21px);background:transparent}
   .contact .big{font-size:clamp(16px,5vw,40px)}
-  .contact-visual{position:relative;inset:auto;z-index:0;width:100%;height:clamp(150px,48vw,250px);margin-top:-1px}
-  .contact-visual::before{content:"";position:absolute;inset:0 0 auto;height:clamp(12px,5vw,24px);background:linear-gradient(180deg,#245c9e,transparent);z-index:1;pointer-events:none}
-  .contact-visual img{position:absolute;right:0;top:0;width:180%;max-width:none;height:auto;object-fit:contain;object-position:right top}
+  .contact-visual{position:relative;inset:auto;order:0;z-index:1;width:100%;height:clamp(150px,48vw,250px);overflow:visible}
+  .contact-cutout img{right:8vw}
 }
 
 .about .workflow-title{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);margin:8px 0 10px;line-height:1.4}
@@ -651,7 +652,9 @@ body.in-project .bar{background:rgba(243,239,231,.94);color:var(--ink);backdrop-
       <a class="mail" href="mailto:pauloflatau@gmail.com">pauloflatau@gmail.com</a>
     </div>
     <div class="contact-visual">
-      <img src="/images/paulo-footer-wide-v2.webp" alt="Paulo Righini seated in a continuous blue studio setting" width="1944" height="809" loading="lazy">
+      <div class="contact-cutout">
+        <img src="/images/paulo-footer-cutout.webp" alt="Paulo Righini seated in a blue suit" width="943" height="1668" loading="lazy">
+      </div>
     </div>
   </div>
   <div class="foot">
