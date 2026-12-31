@@ -855,6 +855,7 @@ body.in-project .bar{background:rgba(243,239,231,.94);color:var(--ink);backdrop-
 
   function route(){
     var m = location.hash.match(/^#\/project\/([\w-]+)$/);
+    if(m && m[1] === "affair"){ location.replace("/projects/affair/"); return; }
     var p = m ? bySlug[m[1]] : null;
     if(p){
       if(!current) homeScroll = window.scrollY;
