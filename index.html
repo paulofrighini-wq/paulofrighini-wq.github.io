@@ -764,6 +764,7 @@ body.in-project .bar{background:rgba(243,239,231,.94);color:var(--ink);backdrop-
   document.querySelectorAll(".hero .role,.hero h1,.hero .hero-row > p:not(.meta)").forEach(function(el){addMask(el,"hero-line");});
   document.querySelectorAll(".ch-head h2,.ch-sub p:not(.tags)").forEach(function(el){addMask(el,"heading");});
   document.querySelectorAll(".work figcaption h3").forEach(function(el){addMask(el,"card");});
+  document.querySelectorAll(".statement p").forEach(function(el){addMask(el,"statement");});
   document.querySelectorAll(".hero .meta,.ch-sub .tags,.work figcaption .disc").forEach(function(el){items.push({el:el,box:el,soft:el.closest(".hero")?"hero":(el.closest(".work")?"card":"heading")});});
   var active = new Set(), ticking = false;
   var motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -788,8 +789,9 @@ body.in-project .bar{background:rgba(243,239,231,.94);color:var(--ink);backdrop-
       }
       if(it.mask){
         var progressOut=it.mask==="hero-line" ? (window.scrollY<1 ? 0 : 1-ease01((r.top-barHeight-7)/(window.innerWidth<600?260:360))) : 1-ease01((r.top+Math.min(r.height*.4,55)-barHeight-4)/(window.innerWidth<600?150:210));
-        if(it.mask==="card"){
-          var entry=1-ease01((vh-r.top)/(window.innerWidth<600?120:175));
+        if(it.mask==="card"||it.mask==="statement"){
+          var entryRange=it.mask==="statement"?(window.innerWidth<600?180:255):(window.innerWidth<600?120:175);
+          var entry=1-ease01((vh-r.top)/entryRange);
           progressOut=Math.max(progressOut,entry);
         }
         updates.push([it.el,-progressOut*(it.el.offsetWidth+20),"mask"]); return;
