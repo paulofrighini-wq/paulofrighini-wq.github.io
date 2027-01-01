@@ -182,13 +182,23 @@ a{color:inherit;text-decoration:none}
 
 
 /* Subtle editorial motion: all text remains readable and in normal flow. */
-@keyframes editorial-title-in{from{opacity:.72;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes editorial-title-in{from{opacity:.48;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:no-preference){
-  .motion-ready .hero h1{animation:editorial-title-in .8s cubic-bezier(.2,.65,.2,1) both}
-  .motion-ready .ch-head.rv h2,.motion-ready .work.rv h3{transition:opacity .66s ease,transform .72s cubic-bezier(.2,.65,.2,1)}
-  .motion-ready .ch-head.rv:not(.in) h2,.motion-ready .work.rv:not(.in) h3{opacity:.72;transform:translateY(7px)}
-  .motion-ready .ch-head.rv h2 .serif{transition:opacity .65s ease .12s}
-  .motion-ready .ch-head.rv:not(.in) h2 .serif{opacity:.58}
+  .motion-ready .hero .bg{height:134%;top:-17%}
+  .motion-ready .scroll-mask{clip-path:inset(-.28em -.5em -.28em -.04em)}
+  .motion-ready .scroll-mask-inner{display:block;width:max-content;max-width:100%;transform:translate3d(0,0,0)}
+  .motion-ready .work .frame img[data-plx]{height:118%;top:-9%}
+  .motion-ready .work.deep .frame img[data-plx]{height:128%;top:-14%}
+  .motion-ready .work .frame img[data-img="34"]{height:112%;top:-6%}
+  .motion-ready .hero h1{animation:none}
+  .motion-ready .ch-head.rv h2{transition:transform .82s cubic-bezier(.2,.65,.2,1)}
+  .motion-ready .work.rv{transform:translateY(20px);transition:transform .5s cubic-bezier(.2,.75,.3,1)}
+  .motion-ready .work.rv.in{transform:none}
+  .motion-ready .work.rv .frame{opacity:1;transition:opacity .43s ease-out}
+  .motion-ready .work.rv:not(.in) .frame{opacity:.18}
+  .motion-ready .work.rv h3{transition:opacity .66s ease,transform .72s cubic-bezier(.2,.65,.2,1)}
+  .motion-ready .ch-head.rv:not(.in) h2{transform:translateY(9px)}
+  .motion-ready .work.rv:not(.in) h3{opacity:.72;transform:translateY(7px)}
   .pj-title{animation:editorial-title-in .7s cubic-bezier(.2,.65,.2,1) both}
 }
 
@@ -328,7 +338,7 @@ body.in-project .bar{background:rgba(243,239,231,.94);color:var(--ink);backdrop-
   <div class="bg" data-plx="0.12"><img src="/images/legacy/0.webp" data-img="0" alt="Pergola CGI by Paulo Righini. Architectural pergola and outdoor furniture rendered in 3D beside a pool" fetchpriority="high" width="1400" height="1064" decoding="async" loading="eager"></div>
   <div class="shade"></div>
   <div class="scroll-cue">Scroll. Selected work</div>
-  <div class="hero-in" data-drift="-0.06">
+  <div class="hero-in" data-drift="-0.085">
     <p class="role">Senior 3D Artist · Art Director · Miami, Florida</p>
     <h1>Paulo Righini</h1>
     <div class="hero-row">
@@ -745,20 +755,35 @@ body.in-project .bar{background:rgba(243,239,231,.94);color:var(--ink);backdrop-
   document.querySelectorAll("[data-drift]").forEach(function(el){
     items.push({el:el, box:el.closest(".hero") || el.parentElement, amt:parseFloat(el.getAttribute("data-drift")), image:false});
   });
+  function addMask(el,hero){
+    if(!el) return;
+    var inner=document.createElement("span"); inner.className="scroll-mask-inner";
+    while(el.firstChild) inner.appendChild(el.firstChild);
+    el.appendChild(inner); el.classList.add("scroll-mask");
+    items.push({el:inner,box:hero?el.closest(".hero"):el,mask:hero?"hero":"heading"});
+  }
+  addMask(document.querySelector(".hero h1"),true);
+  document.querySelectorAll(".ch-head h2,.ch-sub p:not(.tags)").forEach(function(el){addMask(el,false);});
   var active = new Set(), ticking = false;
   var motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
   function frame(){
     ticking = false;
     if(motionPreference.matches){
-      items.forEach(function(it){ it.el.style.transform = ""; });
+      items.forEach(function(it){ it.el.style.transform = "";  });
       return;
     }
     var vh = Math.max(window.innerHeight,1);
-    var scale = window.innerWidth < 600 ? 0.52 : (window.innerWidth < 1024 ? 0.75 : 1);
+    var barHeight = document.querySelector(".bar").getBoundingClientRect().height;
+    function ease01(x){x=Math.max(0,Math.min(1,x)); return x*x*(3-2*x); }
+    var scale = window.innerWidth < 600 ? 0.67 : (window.innerWidth < 1024 ? 0.85 : 1);
     var updates = [];
     active.forEach(function(it){
       var r = it.box.getBoundingClientRect();
       if(!r.height) return;
+      if(it.mask){
+        var progressOut=it.mask==="hero" ? ease01((-r.top/r.height-.08)/.63) : 1-ease01((r.top+Math.min(r.height*.4,55)-barHeight-4)/(window.innerWidth<600?150:210));
+        updates.push([it.el,-progressOut*(it.el.offsetWidth+20),"mask"]); return;
+      }
       var progress = Math.max(-1, Math.min(1,(r.top + r.height/2 - vh/2) / ((vh+r.height)/2)));
       var offset;
       if(it.image){
@@ -768,7 +793,7 @@ body.in-project .bar{background:rgba(243,239,231,.94);color:var(--ink);backdrop-
         var bottomRoom = Math.max(0,it.el.offsetTop + it.el.offsetHeight - it.box.clientHeight-1);
         var room = Math.min(topRoom,bottomRoom);
         var hero = it.box.classList.contains("hero");
-        var amplitude = Math.min(room,r.height * it.amt * (hero ? 1.85 : 1.4));
+        var amplitude = Math.min(room,r.height * it.amt * (hero ? 1.95 : 1.7));
         offset = -progress * amplitude * scale;
       }else{
         offset = -progress * it.amt * vh * scale;
@@ -776,7 +801,8 @@ body.in-project .bar{background:rgba(243,239,231,.94);color:var(--ink);backdrop-
       updates.push([it.el,offset]);
     });
     updates.forEach(function(update){
-      update[0].style.transform = "translate3d(0," + update[1].toFixed(1) + "px,0)";
+      if(update[2]==="mask") update[0].style.transform = "translate3d("+update[1].toFixed(1)+"px,0,0)";
+      else update[0].style.transform = "translate3d(0," + update[1].toFixed(1) + "px,0)";
     });
   }
   function request(){ if(!ticking){ ticking = true; requestAnimationFrame(frame); } }
