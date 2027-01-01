@@ -313,6 +313,23 @@ body.in-project .bar{background:rgba(243,239,231,.94);color:var(--ink);backdrop-
 }
 
 .about .workflow-title{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);margin:8px 0 10px;line-height:1.4}
+
+.press-section{padding:clamp(50px,7vw,88px) var(--pad) 0}
+.press-inner{border-top:1px solid var(--teak);padding-top:24px}
+.press-kicker{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--teak);margin-bottom:10px}
+.press-section h2{font-family:"Archivo",Helvetica,Arial,sans-serif;font-size:clamp(24px,3vw,34px);font-weight:700;letter-spacing:-.02em;line-height:1.12}
+.press-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,28px);margin-top:24px}
+.press-grid figure{min-width:0;margin:0}
+.press-grid .press-image{display:block;overflow:hidden;aspect-ratio:600/538;background:#efeeeb}
+.press-grid img{display:block;width:100%;height:100%;object-fit:contain;transition:transform .3s ease}
+.press-grid .press-image:hover img{transform:scale(1.02)}
+.press-grid figcaption{padding-top:12px;border-top:1px solid var(--teak);margin-top:10px}
+.press-grid h3{font-size:clamp(17px,1.65vw,23px);font-weight:600;line-height:1.25}
+.press-grid p{font-size:13px;line-height:1.5;color:var(--ink2);margin-top:5px}
+.press-grid .press-source{display:inline-block;margin-top:8px;color:var(--teak);font-size:12px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:680px){.press-grid{grid-template-columns:1fr;gap:28px}.press-section h2{font-size:26px}}
+@media(prefers-reduced-motion:reduce){.press-grid img{transition:none}.press-grid .press-image:hover img{transform:none}}
+
 </style>
 </head>
 <body>
@@ -650,6 +667,29 @@ body.in-project .bar{background:rgba(243,239,231,.94);color:var(--ink);backdrop-
       <div><dt>Awards</dt><dd>El Ojo, Wave, ABEMD</dd></div>
       <div><dt>Based in</dt><dd>Miami / Aventura, Florida. Remote across US time zones</dd></div>
     </dl>
+  </div>
+</section>
+
+
+<!-- ============ SELECTED PRESS & PUBLICATIONS ============ -->
+<section class="press-section" id="press" aria-labelledby="press-heading">
+  <div class="press-inner">
+    <p class="press-kicker">Editorial recognition</p>
+    <h2 id="press-heading">Selected Press &amp; Publications</h2>
+    <div class="press-grid">
+      <figure class="rv">
+        <a class="press-image" href="/images/press/zupi.webp" target="_blank" rel="noopener" aria-label="View Zupi magazine cover and featured illustration"><img src="/images/press/zupi.webp" alt="Zupi magazine cover alongside Paulo Flatau’s featured illustration" width="600" height="538" loading="lazy" decoding="async"></a>
+        <figcaption><h3>Zupi</h3><p>Issue 09 · 2008 — Featured illustration</p><a class="press-source" href="https://zupi.space/revistas/9" target="_blank" rel="noopener noreferrer">Issue archive ↗</a></figcaption>
+      </figure>
+      <figure class="rv">
+        <a class="press-image" href="/images/press/computer-arts.webp" target="_blank" rel="noopener" aria-label="View Computer Arts Brazil cover and portfolio feature"><img src="/images/press/computer-arts.webp" alt="Computer Arts Brazil issue 18 cover and portfolio feature on page 22" width="600" height="538" loading="lazy" decoding="async"></a>
+        <figcaption><h3>Computer Arts</h3><p>Issue 18 · Brazil — Portfolio feature</p></figcaption>
+      </figure>
+      <figure class="rv">
+        <a class="press-image" href="/images/press/advanced-photoshop.svg" target="_blank" rel="noopener" aria-label="View Advanced Photoshop cover and Global Designs feature"><img src="/images/press/advanced-photoshop.svg" alt="Original Advanced Photoshop issue 61 cover and Global Designs magazine spread, pages 30–31" width="1200" height="1076" loading="lazy" decoding="async"></a>
+        <figcaption><h3>Advanced Photoshop</h3><p>Issue 61 · 2009 — Global Designs, pp. 30–31</p><a class="press-source" href="https://www.behance.net/PauloFlatau" target="_blank" rel="noopener noreferrer">Portfolio archive ↗</a></figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 
