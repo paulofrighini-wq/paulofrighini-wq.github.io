@@ -15,6 +15,9 @@
 .eye-gallery-section .eye-board .ph:hover img{transform:none}
 .eye-gallery-section .eye-board-link{display:block;text-align:center;margin:14px auto 0;font-size:14px;text-decoration:underline;text-underline-offset:4px}
 .eye-gallery-section .pj-pair+.pj-pair{margin-top:clamp(18px,3vw,36px)}
+/* Fit the complete portrait storyboard within the viewer viewport. */
+#lightbox .lb-stage{min-height:0;overflow:hidden}
+#lightbox .lb-stage img{max-height:calc(100vh - 164px);max-height:calc(100dvh - 164px);max-width:100%;width:auto;height:auto;object-fit:contain}
 </style></head><body class="in-project"><header class="bar">
   <a class="who" href="/#top">Paulo Righini</a>
   <nav id="index" aria-label="Chapters">
