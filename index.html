@@ -187,7 +187,7 @@ a{color:inherit;text-decoration:none}
   .motion-ready .hero .bg{height:134%;top:-17%}
   .motion-ready .scroll-mask{clip-path:inset(-.28em -.5em -.28em -.04em)}
   .motion-ready .scroll-mask-inner{display:block;width:max-content;max-width:100%;transform:translate3d(0,0,0)}
-  .motion-ready .hero .meta,.motion-ready .ch-sub .tags{opacity:var(--side-alpha,1);filter:blur(var(--side-blur,0px))}
+  .motion-ready .hero .meta,.motion-ready .ch-sub .tags,.motion-ready .work figcaption .disc{opacity:var(--side-alpha,1);filter:blur(var(--side-blur,0px))}
   .motion-ready .work .frame img[data-plx]{height:120%;top:-10%}
   .motion-ready .work.deep .frame img[data-plx]{height:130%;top:-15%}
   .motion-ready .work .frame img[data-img="34"]{height:112%;top:-6%}
@@ -764,7 +764,7 @@ body.in-project .bar{background:rgba(243,239,231,.94);color:var(--ink);backdrop-
   document.querySelectorAll(".hero .role,.hero h1,.hero .hero-row > p:not(.meta)").forEach(function(el){addMask(el,"hero-line");});
   document.querySelectorAll(".ch-head h2,.ch-sub p:not(.tags)").forEach(function(el){addMask(el,"heading");});
   document.querySelectorAll(".work figcaption h3").forEach(function(el){addMask(el,"card");});
-  document.querySelectorAll(".hero .meta,.ch-sub .tags").forEach(function(el){items.push({el:el,box:el,soft:el.closest(".hero")?"hero":"heading"});});
+  document.querySelectorAll(".hero .meta,.ch-sub .tags,.work figcaption .disc").forEach(function(el){items.push({el:el,box:el,soft:el.closest(".hero")?"hero":(el.closest(".work")?"card":"heading")});});
   var active = new Set(), ticking = false;
   var motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
   function frame(){
@@ -783,6 +783,7 @@ body.in-project .bar{background:rgba(243,239,231,.94);color:var(--ink);backdrop-
       if(!r.height) return;
       if(it.soft){
         var softOut=window.scrollY<1 ? 0 : 1-ease01((r.top-barHeight-7)/(it.soft==="hero"?(window.innerWidth<600?260:360):(window.innerWidth<600?150:210)));
+        if(it.soft==="card") softOut=Math.max(softOut,1-ease01((vh-r.top)/(window.innerWidth<600?120:175)));
         updates.push([it.el,softOut,"soft"]); return;
       }
       if(it.mask){
