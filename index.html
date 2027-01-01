@@ -187,18 +187,17 @@ a{color:inherit;text-decoration:none}
   .motion-ready .hero .bg{height:134%;top:-17%}
   .motion-ready .scroll-mask{clip-path:inset(-.28em -.5em -.28em -.04em)}
   .motion-ready .scroll-mask-inner{display:block;width:max-content;max-width:100%;transform:translate3d(0,0,0)}
-  .motion-ready .work .frame img[data-plx]{height:118%;top:-9%}
-  .motion-ready .work.deep .frame img[data-plx]{height:128%;top:-14%}
+  .motion-ready .hero .meta,.motion-ready .ch-sub .tags,.motion-ready .work figcaption .disc{opacity:var(--side-alpha,1);filter:blur(var(--side-blur,0px))}
+  .motion-ready .work .frame img[data-plx]{height:120%;top:-10%}
+  .motion-ready .work.deep .frame img[data-plx]{height:130%;top:-15%}
   .motion-ready .work .frame img[data-img="34"]{height:112%;top:-6%}
   .motion-ready .hero h1{animation:none}
   .motion-ready .ch-head.rv h2{transition:transform .82s cubic-bezier(.2,.65,.2,1)}
-  .motion-ready .work.rv{transform:translateY(20px);transition:transform .5s cubic-bezier(.2,.75,.3,1)}
+  .motion-ready .work.rv{transform:translateY(28px);transition:transform .52s cubic-bezier(.2,.75,.3,1)}
   .motion-ready .work.rv.in{transform:none}
   .motion-ready .work.rv .frame{opacity:1;transition:opacity .43s ease-out}
-  .motion-ready .work.rv:not(.in) .frame{opacity:.18}
-  .motion-ready .work.rv h3{transition:opacity .66s ease,transform .72s cubic-bezier(.2,.65,.2,1)}
+  .motion-ready .work.rv:not(.in) .frame{opacity:.08}
   .motion-ready .ch-head.rv:not(.in) h2{transform:translateY(9px)}
-  .motion-ready .work.rv:not(.in) h3{opacity:.72;transform:translateY(7px)}
   .pj-title{animation:editorial-title-in .7s cubic-bezier(.2,.65,.2,1) both}
 }
 
@@ -695,7 +694,7 @@ body.in-project .bar{background:rgba(243,239,231,.94);color:var(--ink);backdrop-
     </div>
     <div class="contact-visual">
       <div class="contact-cutout">
-        <img src="/images/paulo-footer-black-gold-zipper.webp" alt="Paulo Righini seated in a black outfit on a graphite chair" width="943" height="1668" loading="lazy">
+        <img src="/images/paulo-footer-black-gold-hands-fixed.webp" alt="Paulo Righini seated in a black outfit on a graphite chair" width="943" height="1668" loading="lazy">
       </div>
     </div>
   </div>
@@ -755,21 +754,23 @@ body.in-project .bar{background:rgba(243,239,231,.94);color:var(--ink);backdrop-
   document.querySelectorAll("[data-drift]").forEach(function(el){
     items.push({el:el, box:el.closest(".hero") || el.parentElement, amt:parseFloat(el.getAttribute("data-drift")), image:false});
   });
-  function addMask(el,hero){
+  function addMask(el,mode){
     if(!el) return;
     var inner=document.createElement("span"); inner.className="scroll-mask-inner";
     while(el.firstChild) inner.appendChild(el.firstChild);
     el.appendChild(inner); el.classList.add("scroll-mask");
-    items.push({el:inner,box:hero?el.closest(".hero"):el,mask:hero?"hero":"heading"});
+    items.push({el:inner,box:el,mask:mode});
   }
-  addMask(document.querySelector(".hero h1"),true);
-  document.querySelectorAll(".ch-head h2,.ch-sub p:not(.tags)").forEach(function(el){addMask(el,false);});
+  document.querySelectorAll(".hero .role,.hero h1,.hero .hero-row > p:not(.meta)").forEach(function(el){addMask(el,"hero-line");});
+  document.querySelectorAll(".ch-head h2,.ch-sub p:not(.tags)").forEach(function(el){addMask(el,"heading");});
+  document.querySelectorAll(".work figcaption h3").forEach(function(el){addMask(el,"card");});
+  document.querySelectorAll(".hero .meta,.ch-sub .tags,.work figcaption .disc").forEach(function(el){items.push({el:el,box:el,soft:el.closest(".hero")?"hero":(el.closest(".work")?"card":"heading")});});
   var active = new Set(), ticking = false;
   var motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
   function frame(){
     ticking = false;
     if(motionPreference.matches){
-      items.forEach(function(it){ it.el.style.transform = "";  });
+      items.forEach(function(it){ it.el.style.transform = ""; it.el.style.removeProperty("--side-alpha"); it.el.style.removeProperty("--side-blur"); });
       return;
     }
     var vh = Math.max(window.innerHeight,1);
@@ -780,8 +781,17 @@ body.in-project .bar{background:rgba(243,239,231,.94);color:var(--ink);backdrop-
     active.forEach(function(it){
       var r = it.box.getBoundingClientRect();
       if(!r.height) return;
+      if(it.soft){
+        var softOut=window.scrollY<1 ? 0 : 1-ease01((r.top-barHeight-7)/(it.soft==="hero"?(window.innerWidth<600?260:360):(window.innerWidth<600?150:210)));
+        if(it.soft==="card") softOut=Math.max(softOut,1-ease01((vh-r.top)/(window.innerWidth<600?120:175)));
+        updates.push([it.el,softOut,"soft"]); return;
+      }
       if(it.mask){
-        var progressOut=it.mask==="hero" ? ease01((-r.top/r.height-.08)/.63) : 1-ease01((r.top+Math.min(r.height*.4,55)-barHeight-4)/(window.innerWidth<600?150:210));
+        var progressOut=it.mask==="hero-line" ? (window.scrollY<1 ? 0 : 1-ease01((r.top-barHeight-7)/(window.innerWidth<600?260:360))) : 1-ease01((r.top+Math.min(r.height*.4,55)-barHeight-4)/(window.innerWidth<600?150:210));
+        if(it.mask==="card"){
+          var entry=1-ease01((vh-r.top)/(window.innerWidth<600?120:175));
+          progressOut=Math.max(progressOut,entry);
+        }
         updates.push([it.el,-progressOut*(it.el.offsetWidth+20),"mask"]); return;
       }
       var progress = Math.max(-1, Math.min(1,(r.top + r.height/2 - vh/2) / ((vh+r.height)/2)));
@@ -801,7 +811,10 @@ body.in-project .bar{background:rgba(243,239,231,.94);color:var(--ink);backdrop-
       updates.push([it.el,offset]);
     });
     updates.forEach(function(update){
-      if(update[2]==="mask") update[0].style.transform = "translate3d("+update[1].toFixed(1)+"px,0,0)";
+      if(update[2]==="soft"){
+        update[0].style.setProperty("--side-alpha",(1-update[1]).toFixed(3));
+        update[0].style.setProperty("--side-blur",(2.4*update[1]).toFixed(2)+"px");
+      }else if(update[2]==="mask") update[0].style.transform = "translate3d("+update[1].toFixed(1)+"px,0,0)";
       else update[0].style.transform = "translate3d(0," + update[1].toFixed(1) + "px,0)";
     });
   }
