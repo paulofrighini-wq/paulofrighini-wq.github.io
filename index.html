@@ -192,6 +192,10 @@ a{color:inherit;text-decoration:none}
   .motion-ready .work .frame img[data-img="34"]{height:112%;top:-6%}
   .motion-ready .hero h1{animation:none}
   .motion-ready .ch-head.rv h2{transition:transform .82s cubic-bezier(.2,.65,.2,1)}
+  .motion-ready .work.rv{transform:translateY(20px);transition:transform .5s cubic-bezier(.2,.75,.3,1)}
+  .motion-ready .work.rv.in{transform:none}
+  .motion-ready .work.rv .frame{opacity:1;transition:opacity .43s ease-out}
+  .motion-ready .work.rv:not(.in) .frame{opacity:.18}
   .motion-ready .work.rv h3{transition:opacity .66s ease,transform .72s cubic-bezier(.2,.65,.2,1)}
   .motion-ready .ch-head.rv:not(.in) h2{transform:translateY(9px)}
   .motion-ready .work.rv:not(.in) h3{opacity:.72;transform:translateY(7px)}
