@@ -777,6 +777,12 @@ body.in-project .bar{background:rgba(243,239,231,.94);color:var(--ink);backdrop-
     var vh = Math.max(window.innerHeight,1);
     var barHeight = document.querySelector(".bar").getBoundingClientRect().height;
     function ease01(x){x=Math.max(0,Math.min(1,x)); return x*x*(3-2*x); }
+    function cardEntryOut(el){
+      var card=el.closest(".work"), photo=card && card.querySelector(".frame");
+      if(!photo) return 0;
+      var b=photo.getBoundingClientRect(), center=b.top+b.height/2;
+      return 1-ease01((vh*.98-center)/(vh*.48));
+    }
     var scale = window.innerWidth < 600 ? 0.67 : (window.innerWidth < 1024 ? 0.85 : 1);
     var updates = [];
     active.forEach(function(it){
@@ -784,14 +790,13 @@ body.in-project .bar{background:rgba(243,239,231,.94);color:var(--ink);backdrop-
       if(!r.height) return;
       if(it.soft){
         var softOut=window.scrollY<1 ? 0 : 1-ease01((r.top-barHeight-7)/(it.soft==="hero"?(window.innerWidth<600?260:360):(window.innerWidth<600?150:210)));
-        if(it.soft==="card") softOut=Math.max(softOut,1-ease01((vh-r.top)/(window.innerWidth<600?120:175)));
+        if(it.soft==="card") softOut=Math.max(softOut,cardEntryOut(it.el));
         updates.push([it.el,softOut,"soft"]); return;
       }
       if(it.mask){
         var progressOut=it.mask==="hero-line" ? (window.scrollY<1 ? 0 : 1-ease01((r.top-barHeight-7)/(window.innerWidth<600?260:360))) : 1-ease01((r.top+Math.min(r.height*.4,55)-barHeight-4)/(window.innerWidth<600?150:210));
         if(it.mask==="card"||it.mask==="statement"){
-          var entryRange=it.mask==="statement"?(window.innerWidth<600?180:255):(window.innerWidth<600?120:175);
-          var entry=1-ease01((vh-r.top)/entryRange);
+          var entry=it.mask==="card" ? cardEntryOut(it.el) : 1-ease01((vh-r.top)/(window.innerWidth<600?180:255));
           progressOut=Math.max(progressOut,entry);
         }
         updates.push([it.el,-progressOut*(it.el.offsetWidth+20),"mask"]); return;
