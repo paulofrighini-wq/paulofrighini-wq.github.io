@@ -313,6 +313,15 @@ body.in-project .bar{background:rgba(243,239,231,.94);color:var(--ink);backdrop-
 }
 
 .about .workflow-title{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);margin:8px 0 10px;line-height:1.4}
+
+/* Editorial recognition: compact by design, separate from client credits. */
+.press-list{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.8vw,24px);margin:0;padding:0}
+.press-list li{min-width:0;border-top:1px solid var(--teak);padding:12px 0 2px}
+.press-list strong{display:block;font-family:"Newsreader",Georgia,serif;font-weight:400;font-size:clamp(20px,2vw,27px);line-height:1.12;letter-spacing:-.02em;overflow-wrap:break-word}
+.press-list span{display:block;margin-top:7px;color:var(--ink2);font-size:12px;line-height:1.5}
+.press-list a{display:inline-block;color:var(--teak);font-size:11px;font-weight:600;margin-top:8px;text-decoration-thickness:1px;text-underline-offset:3px}
+@media(max-width:900px){.press-list{grid-template-columns:1fr}.press-list strong{font-size:23px}.press-list li{padding-top:9px}}
+
 </style>
 </head>
 <body>
@@ -647,6 +656,13 @@ body.in-project .bar{background:rgba(243,239,231,.94);color:var(--ink);backdrop-
       <div><dt>Focus</dt><dd>Product visualization, furniture and architectural shade, archviz</dd></div>
       <div><dt>Tools</dt><dd>Cinema 4D, Redshift, Photoshop, Illustrator, AI image and video workflows</dd></div>
       <div><dt>Selected Clients &amp; Brands</dt><dd>TUUCI, Santander, Itaú, HP, Disney, Columbia Pictures, Chevrolet, Nestlé, Pepsi, Coca-Cola Zero, Yahoo, SKY, Adidas, Atlanta Hawks, Pluralsight</dd></div>
+      <div class="press-facts"><dt>Selected Press &amp; Publications</dt><dd>
+        <ul class="press-list" aria-label="Selected editorial publications">
+          <li><strong>Zupi</strong><span>Issue 09 · 2008<br>Featured illustration</span><a href="https://zupi.space/revistas/9" target="_blank" rel="noopener noreferrer">Issue archive ↗</a></li>
+          <li><strong>Computer Arts</strong><span>Editorial feature</span></li>
+          <li><strong>Advanced Photoshop</strong><span>Issue 61 · 2009<br>Global Designs</span><a href="https://www.behance.net/PauloFlatau" target="_blank" rel="noopener noreferrer">Portfolio archive ↗</a></li>
+        </ul>
+      </dd></div>
       <div><dt>Awards</dt><dd>El Ojo, Wave, ABEMD</dd></div>
       <div><dt>Based in</dt><dd>Miami / Aventura, Florida. Remote across US time zones</dd></div>
     </dl>
