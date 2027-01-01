@@ -179,7 +179,7 @@ body.in-project .bar{background:rgba(243,239,231,.94);color:var(--ink);backdrop-
 .pj-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .pj-nav{display:grid;grid-template-columns:1fr 1fr;gap:24px;border-top:2px solid var(--ink);margin-top:clamp(64px,9vw,120px);padding:30px 0 54px}
 .pj-nav a{display:block;padding:8px 0}
-.pj-nav .lbl{font-size:12px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink2)}
+.pj-nav .lbl{font-size:14px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--teak)}
 .pj-nav .t{display:block;font-family:"Newsreader",Georgia,serif;font-weight:300;font-size:clamp(26px,4vw,46px);line-height:1.08;margin-top:8px}
 .pj-nav a:hover .t{font-style:italic;color:var(--teak)}
 .pj-nav .next{text-align:right}
