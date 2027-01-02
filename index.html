@@ -191,7 +191,8 @@ a{color:inherit;text-decoration:none}
   .motion-ready .hero .meta,.motion-ready .ch-sub .tags,.motion-ready .work figcaption .disc{opacity:var(--side-alpha,1);filter:blur(var(--side-blur,0px))}
   /* The image dissolves to white using the exact same progress as its title mask. */
   .motion-ready .work .frame{background:#fff}
-  .motion-ready .work .frame img[data-plx]{height:120%;top:-10%;opacity:var(--edge-photo-alpha,1)}
+  .motion-ready .work .frame img{opacity:var(--edge-photo-alpha,1)}
+  .motion-ready .work .frame img[data-plx]{height:120%;top:-10%}
   .motion-ready .work.deep .frame img[data-plx]{height:130%;top:-15%}
   .motion-ready .work .frame img[data-img="34"]{height:112%;top:-6%}
   .motion-ready .hero h1{animation:none}
@@ -800,6 +801,9 @@ body.in-project .bar{background:rgba(243,239,231,.94);color:var(--ink);backdrop-
   document.querySelectorAll("[data-plx]").forEach(function(el){
     items.push({el:el, box:el.parentElement, amt:parseFloat(el.getAttribute("data-plx")), image:true});
   });
+  document.querySelectorAll(".work .frame img:not([data-plx])").forEach(function(el){
+    items.push({el:el,box:el.parentElement,fadeOnly:true});
+  });
   document.querySelectorAll("[data-drift]").forEach(function(el){
     items.push({el:el, box:el.closest(".hero") || el.parentElement, amt:parseFloat(el.getAttribute("data-drift")), image:false});
   });
@@ -843,19 +847,26 @@ body.in-project .bar{background:rgba(243,239,231,.94);color:var(--ink);backdrop-
       var out=Math.max(exit,cardEntryOut(el));cardProgressCache.set(card,out);return out;
     }
     var scale = window.innerWidth < 600 ? 0.67 : (window.innerWidth < 1024 ? 0.85 : 1);
-    var updates = [];
+    var updates = [], queuedCards=new Set();
+    function queueCard(el){
+      var card=el.closest(".work"); if(!card||queuedCards.has(card))return;
+      queuedCards.add(card);
+      var p=cardMaskOut(el), title=card.querySelector("figcaption h3 .scroll-mask-inner"), photo=card.querySelector(".frame img"), label=card.querySelector("figcaption .disc");
+      if(title)updates.push([title,-p*(title.offsetWidth+20),"mask"]);
+      if(photo)updates.push([photo,1-p,"edge-photo"]);
+      if(label)updates.push([label,p,"soft"]);
+    }
     active.forEach(function(it){
       var r = it.box.getBoundingClientRect();
       if(!r.height) return;
+      if(it.fadeOnly||it.soft==="card"||it.mask==="card"){queueCard(it.el);return;}
       if(it.soft){
         var softOut=window.scrollY<1 ? 0 : 1-ease01((r.top-barHeight-7)/(it.soft==="hero"?(window.innerWidth<600?260:360):(window.innerWidth<600?150:210)));
-        if(it.soft==="card") softOut=cardMaskOut(it.el);
         updates.push([it.el,softOut,"soft"]); return;
       }
       if(it.mask){
         var progressOut=it.mask==="hero-line" ? (window.scrollY<1 ? 0 : 1-ease01((r.top-barHeight-7)/(window.innerWidth<600?260:360))) : 1-ease01((r.top+Math.min(r.height*.4,55)-barHeight-4)/(window.innerWidth<600?150:210));
-        if(it.mask==="card") progressOut=cardMaskOut(it.el);
-        else if(it.mask==="statement") progressOut=Math.max(progressOut,1-ease01((vh-r.top)/(window.innerWidth<600?180:255)));
+        if(it.mask==="statement") progressOut=Math.max(progressOut,1-ease01((vh-r.top)/(window.innerWidth<600?180:255)));
         updates.push([it.el,-progressOut*(it.el.offsetWidth+20),"mask"]); return;
       }
       var progress = Math.max(-1, Math.min(1,(r.top + r.height/2 - vh/2) / ((vh+r.height)/2)));
@@ -869,9 +880,7 @@ body.in-project .bar{background:rgba(243,239,231,.94);color:var(--ink);backdrop-
         var hero = it.box.classList.contains("hero");
         var amplitude = Math.min(room,r.height * it.amt * (hero ? 1.95 : 1.7));
         offset = -progress * amplitude * scale;
-        if(it.box.classList.contains("frame") && it.el.closest(".work")){
-          updates.push([it.el,1-cardMaskOut(it.el),"edge-photo"]);
-        }
+        if(it.box.classList.contains("frame") && it.el.closest(".work"))queueCard(it.el);
       }else{
         offset = -progress * it.amt * vh * scale;
       }
