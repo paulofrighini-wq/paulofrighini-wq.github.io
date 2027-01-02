@@ -2,7 +2,12 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light"><title>The Future | Paulo Righini | Branding and Campaigns</title><meta name="description" content="Mirror of the Future — an interactive campaign for Universidade Cruzeiro do Sul that invites people to imagine meeting their future selves."><link rel="canonical" href="https://paulofrighini-wq.github.io/projects/future/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://paulofrighini-wq.github.io/projects/future/"><meta property="og:title" content="The Future | Paulo Righini"><meta property="og:description" content="Mirror of the Future — an interactive campaign for Universidade Cruzeiro do Sul that invites people to imagine meeting their future selves."><meta property="og:image" content="https://paulofrighini-wq.github.io/images/future/film-poster.webp"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"The Future","description":"Mirror of the Future — an interactive campaign for Universidade Cruzeiro do Sul that invites people to imagine meeting their future selves.","url":"https://paulofrighini-wq.github.io/projects/future/","image":"https://paulofrighini-wq.github.io/images/future/film-poster.webp","sameAs":"https://cre8tive.onfabrik.com/portfolio/future-mirror","creator":{"@type":"Person","@id":"https://paulofrighini-wq.github.io/#paulo-righini","name":"Paulo Righini","url":"https://paulofrighini-wq.github.io/"},"genre":"Branding and Campaigns","associatedMedia":{"@type":"VideoObject","name":"Mirror of the Future — Cruzeiro do Sul","url":"https://vimeo.com/72997389","thumbnailUrl":"https://paulofrighini-wq.github.io/images/future/film-poster.webp"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&amp;family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="/portfolio-projects.css?v=20270101-motion">
-<script defer src="/portfolio-projects.js"></script><style>.future-gallery{max-width:1000px;margin:0 auto;width:100%}.future-gallery .ph img{width:100%;max-width:480px;height:auto;display:block;margin:auto}.future-gallery .ph{background:transparent}.future-gallery .pj-pair{gap:clamp(18px,3vw,36px)}.future-label{font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teak);margin-bottom:14px}.future-film{max-width:1100px;margin:0 auto;width:100%}.future-film .pj-film-link{aspect-ratio:1280/715}.future-gallery h2{font-size:clamp(20px,2.6vw,30px);margin:0 0 20px}</style></head><body class="in-project"><header class="bar">
+<script defer src="/portfolio-projects.js"></script><style>.future-gallery{max-width:1000px;margin:0 auto;width:100%}.future-gallery .ph img{width:100%;max-width:480px;height:auto;display:block;margin:auto}.future-gallery .ph{background:transparent}.future-gallery .pj-pair{gap:clamp(18px,3vw,36px)}.future-label{font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teak);margin-bottom:14px}.future-film{max-width:1100px;margin:0 auto;width:100%}.future-film .pj-film-link{aspect-ratio:1280/715}.future-gallery h2{font-size:clamp(20px,2.6vw,30px);margin:0 0 20px}
+.future-turntable{max-width:1100px;width:100%;margin:0 auto}
+.future-turntable-stage{position:relative;width:min(100%,920px);margin:0 auto;aspect-ratio:1/1;background:transparent;overflow:hidden}
+.future-turntable-stage>*{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;background:transparent}
+.future-turntable-stage [hidden]{display:none!important}
+</style></head><body class="in-project"><header class="bar">
   <a class="who" href="/#top">Paulo Righini</a>
   <nav id="index" aria-label="Chapters">
     <a href="/#product">Product Visualization</a>
@@ -16,6 +21,59 @@
 </header>
 <main id="project"><a class="pj-back" href="/#branding">&larr; Back to index</a><div class="pj-meta"><span class="n" aria-hidden="true"></span><span>Branding and Campaigns</span><span>Interactive campaign</span></div><h1 class="pj-title">The Future</h1><p class="pj-intro">Mirror of the Future — an interactive campaign for Universidade Cruzeiro do Sul that invites people to imagine meeting their future selves.</p>
 <div class="pj-gallery">
+<section class="future-turntable" aria-label="3D installation turntable">
+<h2 class="future-label">3D Installation</h2>
+<figure class="pj-wide">
+<div class="future-turntable-stage" id="future-turntable-stage">
+<img id="future-turntable-still" width="1080" height="1080" src="/images/future/future-mirror-turntable-poster.webp" alt="3D visualization of the blue and gold Mirror of the Future booth">
+<video id="future-turntable-video" width="1080" height="1080" autoplay muted loop playsinline preload="metadata" disablepictureinpicture disableremoteplayback aria-hidden="true" hidden></video>
+</div>
+<figcaption><span>Mirror of the Future — installation in 360°</span><span>3D visualization</span></figcaption>
+</figure>
+</section>
+<script>
+(function(){
+ const still=document.getElementById('future-turntable-still');
+ const video=document.getElementById('future-turntable-video');
+ const poster=still.getAttribute('src');
+ const webm='/images/future/future-mirror-turntable-alpha.webm';
+ const animated='/images/future/future-mirror-turntable-alpha-mobile.webp';
+ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+ const apple=/iPad|iPhone|iPod/.test(navigator.userAgent) ||
+   (/Mac/.test(navigator.platform||'') && (navigator.maxTouchPoints>1 ||
+     /Apple/.test(navigator.vendor||'') && !/Chrome|Chromium|CriOS|Edg|OPR|Firefox/.test(navigator.userAgent)));
+ let generation=0;
+ function clear(){
+   video.pause();video.removeAttribute('src');video.load();video.hidden=true;
+   still.hidden=false;still.src=poster;
+ }
+ function mobile(id){
+   if(id!==generation||reduce.matches)return;
+   video.hidden=true;video.pause();still.hidden=false;
+   const preload=new Image();
+   preload.onload=function(){if(id===generation&&!reduce.matches)still.src=animated;};
+   preload.src=animated;
+ }
+ function setup(){
+   const id=++generation;clear();
+   if(reduce.matches)return;
+   if(apple||!video.canPlayType('video/webm; codecs="vp9"')){mobile(id);return;}
+   video.muted=true;video.defaultMuted=true;
+   video.onplaying=function(){if(id===generation&&!reduce.matches){video.hidden=false;still.hidden=true;}};
+   video.onerror=function(){mobile(id);};
+   video.src=webm;
+   // Keep the element visible for autoplay policies, with the still until playback starts.
+   video.hidden=false;
+   video.poster=poster;
+   const request=video.play();
+   if(request)request.catch(function(){mobile(id);});
+ }
+ if(reduce.addEventListener)reduce.addEventListener('change',setup);
+ else if(reduce.addListener)reduce.addListener(setup);
+ setup();
+})();
+</script>
+
 <section class="future-film"><h2 class="future-label">Campaign Film</h2><figure class="pj-wide"><a class="pj-film-link" href="https://vimeo.com/72997389" target="_blank" rel="noopener noreferrer"><img src="/images/future/film-poster.webp" alt="Still from the original Mirror of the Future film" width="1280" height="715" loading="lazy"><span class="pj-film-badge">Watch on Vimeo ↗</span></a><figcaption><span>Mirror of the Future — Cruzeiro do Sul</span><span>Campaign film</span></figcaption></figure></section>
-<section class="future-gallery"><h2>Campaign &amp; Visual Development</h2><div class="pj-pair"><figure><div class="ph" data-lb="0" role="button" tabindex="0" aria-label="Enlarge image 1"><img src="/images/future/campaign-01.webp" data-img="future-1" alt="Campaign key visual for the Mirror of the Future campaign" width="480" height="480" loading="lazy" decoding="async"></div><figcaption><span>Campaign key visual</span><span>1 / 4</span></figcaption></figure><figure><div class="ph" data-lb="1" role="button" tabindex="0" aria-label="Enlarge image 2"><img src="/images/future/campaign-02.webp" data-img="future-2" alt="Campaign artwork for the Mirror of the Future campaign" width="480" height="480" loading="lazy" decoding="async"></div><figcaption><span>Campaign artwork</span><span>2 / 4</span></figcaption></figure></div><div class="pj-pair" style="margin-top:clamp(18px,3vw,36px)"><figure><div class="ph" data-lb="2" role="button" tabindex="0" aria-label="Enlarge image 3"><img src="/images/future/campaign-03.webp" data-img="future-3" alt="Installation — three-quarter view for the Mirror of the Future campaign" width="480" height="480" loading="lazy" decoding="async"></div><figcaption><span>Installation — three-quarter view</span><span>3 / 4</span></figcaption></figure><figure><div class="ph" data-lb="3" role="button" tabindex="0" aria-label="Enlarge image 4"><img src="/images/future/campaign-04.webp" data-img="future-4" alt="Installation — front view for the Mirror of the Future campaign" width="480" height="480" loading="lazy" decoding="async"></div><figcaption><span>Installation — front view</span><span>4 / 4</span></figcaption></figure></div></section></div>
+<section class="future-gallery"><h2>Campaign &amp; Visual Development</h2><div class="pj-pair"><figure><div class="ph" data-lb="0" role="button" tabindex="0" aria-label="Enlarge image 1"><img src="/images/future/campaign-01-v27.webp" data-img="future-1" alt="Mirror of the Future campaign key visual with the reconstructed 3D installation" width="960" height="960" loading="lazy" decoding="async"></div><figcaption><span>Campaign key visual</span><span>1 / 2</span></figcaption></figure><figure><div class="ph" data-lb="1" role="button" tabindex="0" aria-label="Enlarge image 2"><img src="/images/future/campaign-02.webp" data-img="future-2" alt="Campaign artwork for the Mirror of the Future campaign" width="480" height="480" loading="lazy" decoding="async"></div><figcaption><span>Campaign artwork</span><span>2 / 2</span></figcaption></figure></div></section></div>
 <nav class="pj-nav" aria-label="More projects"><a href="/projects/stationery/"><span class="lbl">&larr; Previous</span><span class="t">Stationery Branding</span></a><a class="next" href="/projects/logofolio/"><span class="lbl">Next &rarr;</span><span class="t">Logofolio</span></a></nav><div class="pj-foot"><span>Paulo Righini · Miami, Florida</span><a href="/#contact">Contact Paulo</a></div></main><div id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Image viewer"><button class="lb-close" type="button">Close ✕</button><div class="lb-stage"><img alt=""></div><div class="lb-bar"><button type="button" data-dir="-1">&larr; Prev</button><span class="lb-count"></span><button type="button" data-dir="1">Next &rarr;</button></div></div></body></html>
