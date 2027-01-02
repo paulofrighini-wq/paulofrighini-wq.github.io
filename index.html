@@ -189,8 +189,9 @@ a{color:inherit;text-decoration:none}
   .motion-ready .scroll-mask-clip{display:block;overflow:hidden;padding:.28em .5em .28em .04em;margin:-.28em -.5em -.28em -.04em}
   .motion-ready .scroll-mask-inner{display:block;width:max-content;max-width:100%;position:relative;left:0;transform:none;text-decoration:none}
   .motion-ready .hero .meta,.motion-ready .ch-sub .tags,.motion-ready .work figcaption .disc{opacity:var(--side-alpha,1);filter:blur(var(--side-blur,0px))}
-  /* The image dissolves to white using the exact same progress as its title mask. */
-  .motion-ready .work .frame{background:#fff}
+  /* Let the page color show through the image, without changing its full-opacity colors. */
+  .motion-ready .work .frame{background:transparent}
+  .motion-ready .dark .work .frame{background:transparent}
   .motion-ready .work .frame img{opacity:var(--edge-photo-alpha,1)}
   .motion-ready .work .frame img[data-plx]{height:120%;top:-10%}
   .motion-ready .work.deep .frame img[data-plx]{height:130%;top:-15%}
@@ -853,7 +854,14 @@ body.in-project .bar{background:rgba(243,239,231,.94);color:var(--ink);backdrop-
       queuedCards.add(card);
       var p=cardMaskOut(el), title=card.querySelector("figcaption h3 .scroll-mask-inner"), photo=card.querySelector(".frame img"), label=card.querySelector("figcaption .disc");
       if(title)updates.push([title,-p*(title.offsetWidth+20),"mask"]);
-      if(photo)updates.push([photo,1-p,"edge-photo"]);
+      if(photo){
+        var bounds=photo.parentElement.getBoundingClientRect();
+        var viewHeight=Math.max(1,vh-barHeight);
+        var visible=Math.max(0,Math.min(bounds.bottom,vh)-Math.max(bounds.top,barHeight));
+        var fraction=visible/Math.max(1,Math.min(bounds.height,viewHeight));
+        // Only the last/first 15% at either viewport edge fades; all other images stay fully lit.
+        updates.push([photo,ease01(fraction/.15),"edge-photo"]);
+      }
       if(label)updates.push([label,p,"soft"]);
     }
     active.forEach(function(it){
